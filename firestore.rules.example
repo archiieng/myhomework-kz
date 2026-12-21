@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function tutor() {
+      return request.auth != null && request.auth.uid == 'YOUR_TUTOR_UID';
+    }
+    function student() {
+      return request.auth != null && exists(/databases/$(database)/documents/students/$(request.auth.uid));
+    }
+    function mine(uid) { return student() && request.auth.uid == uid; }
+    function assigned(d) { return d.toAll == true || request.auth.uid in d.stus; }
+    function attachment(tid, pid) {
+      let task = get(/databases/$(database)/documents/tasks/$(tid)).data;
+      return assigned(task) && pid in task.attIds;
+    }
+    match /tasks/{id} {
+      allow read: if tutor() || (student() && assigned(resource.data));
+      allow write: if tutor();
+    }
+    match /news/{id} {
+      allow read: if tutor() || (student() && assigned(resource.data));
+      allow write: if tutor();
+    }
+    match /settings/tutor {
+      allow get: if tutor() || student();
+      allow write: if tutor();
+    }
+    match /keys/{id} { allow read, write: if tutor(); }
+    match /students/{uid} {
+      allow get: if tutor() || (request.auth != null && request.auth.uid == uid);
+      allow list, write: if tutor();
+    }
+    match /subs/{uid} { allow read, write: if tutor() || mine(uid); }
+    match /fb/{uid} {
+      allow read: if tutor() || mine(uid);
+      allow write: if tutor();
+    }
+    match /chat/{uid}/msgs/{msg} {
+      allow read: if tutor() || mine(uid);
+      allow create: if tutor() || (mine(uid) && request.resource.data.by == 's'
+        && request.resource.data.keys().hasOnly(['tid','by','text','at'])
+        && request.resource.data.tid is string && request.resource.data.at is int
+        && request.resource.data.text is string && request.resource.data.text.size() <= 2000);
+      allow update, delete: if tutor();
+    }
+    match /photos/{id} {
+      allow get: if tutor() || (student() && (resource.data.owner == request.auth.uid
+        || resource.data['for'] == request.auth.uid
+        || ('taskId' in resource.data && attachment(resource.data.taskId,id))));
+      allow create: if (tutor() || (student() && request.resource.data['for'] == request.auth.uid))
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.keys().hasOnly(['owner','for','data','at'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 950000;
+      allow update: if tutor();
+      allow delete: if tutor() || mine(resource.data.owner);
+    }
+  }
+}

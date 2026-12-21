@@ -1,0 +1,10 @@
+node_modules/
+.env*
+*.pem
+*adminsdk*.json
+serviceAccount*.json
+.netlify/
+.firebase/
+.DS_Store
+public/config.js
+firestore.rules

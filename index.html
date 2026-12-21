@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Homework Desk</title>
+<meta name="claude:search" content="A private homework website for a tutor and individual students, in English, Russian or Kazakh. Each student logs in with an ID and password the tutor creates and sees only their own English, Physics and Mathematics tasks: word translations, flashcards with quizzes and problems with real maths formulas pasted from ChatGPT. Students upload photos of written solutions; the tutor marks answers, draws corrections on photos, grades, comments and messages each student privately. Warm brown, taupe, sand and cream design, like a simple tutoring portal or learning management system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF5EA,#211913);--card:light-dark(#FFFDF8,#2C221C);--soft:light-dark(#F6EBCE,#382A21);
+--ink:light-dark(#3A2C23,#F6EBCE);--mut:light-dark(#7A6455,#C6B09A);--line:light-dark(#EADCC4,#4A3A2F);
+--pri:light-dark(#6F5849,#E5BF89);--onpri:light-dark(#FFF8EC,#2A1F18);--head:light-dark(#6F5849,#33271F);
+--red:light-dark(#A4452F,#EE9F8A);--ok:light-dark(#57703A,#B5CB8A);
+--brown:#6F5849;--taupe:#A78B71;--sand:#E5BF89;--cream:#F6EBCE;--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%}img{max-width:100%}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{line-height:1.1;margin:0 0 .45em;font-weight:800}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:21px}h3{font-size:18px}
+p{margin:0 0 .8em}a{color:inherit}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}.narrow{max-width:560px}.mid{max-width:860px}
+.top{background:var(--head);color:#F6EBCE;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.topin{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#F6EBCE;background:none;border:0;font-family:inherit;cursor:pointer;padding:0;white-space:nowrap}
+@media(max-width:480px){.brand span{display:none}}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.me{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.me b{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.role{font-size:12px;opacity:.8}
+.top .btn{background:#F6EBCE;color:#3A2C23}.top .btn.ghost{background:transparent;color:#F6EBCE;border-color:rgba(246,235,206,.5)}
+.langsel{width:auto;min-height:38px;padding:4px 8px;font-size:14px;font-weight:800;background:transparent;color:#F6EBCE;border-color:rgba(246,235,206,.5)}
+.langsel option{color:#3A2C23;background:#FFFDF8}
+#net{background:var(--sand);color:#3A2C23;padding:10px 16px;text-align:center;font-weight:700;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid transparent;background:var(--pri);color:var(--onpri);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.red{background:transparent;color:var(--red);border-color:currentColor}
+.btn.sm{min-height:38px;padding:0 13px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--mut);font:inherit;font-weight:700;cursor:pointer;padding:4px;text-decoration:underline}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+select{min-height:44px}
+textarea{resize:vertical;min-height:72px}
+input:focus,textarea:focus,select:focus{border-color:var(--taupe);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--sand) 55%,transparent)}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--brown);flex:none;margin:0}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+fieldset{border:0;padding:0;margin:0 0 16px}
+.f{display:block;font-weight:800;font-size:14px;margin:0 0 6px;padding:0}
+.field{margin-bottom:16px}
+.mut{color:var(--mut)}.small{font-size:14px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px)}
+.center{text-align:center}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;font-size:13px;font-weight:800;white-space:nowrap}
+.s-english{background:#E5BF89;color:#3A2C23}.s-physics{background:light-dark(#D6C3AE,#7E6857);color:light-dark(#3A2C23,#FFF5E4)}.s-math{background:light-dark(#6F5849,#A78B71);color:light-dark(#FFF5E4,#211913)}
+.st-new{border:1.5px solid var(--line);color:var(--mut)}.st-draft{background:var(--soft);color:var(--ink)}
+.st-submitted{background:light-dark(#EADCC4,#4A3A2F);color:var(--ink)}
+.st-checked{background:light-dark(#DFE7CF,#34442A);color:light-dark(#3F5323,#D3E6B4)}
+.st-redo,.st-late{background:light-dark(#F6DCD3,#55291F);color:light-dark(#8E3523,#F6C0B2)}
+.tlist{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;color:inherit;font:inherit;cursor:pointer}
+.trow:hover:not(:disabled){border-color:var(--taupe)}.trow:disabled{cursor:default}
+.tt{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut);margin-top:4px}
+.over{color:var(--red);font-weight:800}
+.go{font-weight:800;color:var(--pri);font-size:14px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.tab{min-height:40px;padding:0 15px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:6px}
+.phead h1{margin:6px 0 4px}
+.back{background:none;border:0;color:var(--mut);font:inherit;font-weight:800;cursor:pointer;padding:0;min-height:44px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px);margin-top:16px}
+.blk h2{margin-bottom:.3em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.empty{text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:var(--r);color:var(--mut)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.notice{border-radius:var(--r);padding:12px 16px;margin-top:16px;background:var(--soft);border:1px solid var(--line);font-weight:700}
+.notice.bad{background:light-dark(#FBEAE4,#43221B);border-color:light-dark(#E8BFB2,#7A3A2C)}
+/* landing */
+.hero{background:var(--soft)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.lead{font-size:18px;max-width:34em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
+.cta .btn{min-height:50px;padding:0 26px;font-size:16px}
+.subjects,.steps,.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:22px;margin-bottom:14px}
+.subj ul{margin:0;padding-left:1.1em;color:var(--mut)}.subj li{margin-bottom:4px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-weight:800}
+.stepsband{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:760px){.hero .wrap,.subjects,.steps,.pgrid{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:460px;margin:0 auto}}
+/* news & progress */
+.news{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+.news .mh{margin-bottom:4px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.stat{font-size:30px;font-weight:800;line-height:1.1}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.kv:first-of-type{border-top:0}
+/* work */
+.words{display:grid;gap:8px}
+.wrow{display:grid;grid-template-columns:minmax(80px,36%) minmax(0,1fr) 26px;gap:10px;align-items:center}
+.wd{font-weight:800;overflow-wrap:anywhere}
+.mk{font-weight:800;font-size:18px;text-align:center}.mk.y{color:var(--ok)}.mk.n{color:var(--red)}
+.qrow{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.qrow:first-of-type{border-top:0}
+.qn{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:14px}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 2px 12px;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;gap:12px;justify-items:center}
+.fcard{width:min(100%,440px);aspect-ratio:3/2;border-radius:18px;border:1.5px solid var(--line);background:light-dark(#FFFDF6,#3A2E25);box-shadow:0 6px 0 var(--sand);font-family:inherit;font-size:clamp(22px,4.5vw,32px);font-weight:800;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:20px 16px 30px;position:relative;overflow-wrap:anywhere;transition:background .2s}
+.fcard .bk{display:none;color:var(--pri)}.fcard.flip .fr{display:none}.fcard.flip .bk{display:block}.fcard.flip{background:var(--soft)}
+.fcard::after{content:attr(data-hint);position:absolute;bottom:10px;left:0;right:0;font-size:12px;color:var(--mut);font-weight:700}
+.known{display:flex;gap:8px;align-items:center;font-weight:700;min-height:44px;cursor:pointer}
+.deckbtns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.qcard{font-size:clamp(24px,5vw,34px);font-weight:800;text-align:center;padding:28px 16px;border-radius:18px;background:var(--soft);margin:8px 0 14px;overflow-wrap:anywhere}
+.qform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.qres{font-weight:800;margin:12px 0 0}.qres.y{color:var(--ok)}.qres.n{color:var(--red)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}
+.gal:empty{display:none}
+.phw{position:relative}
+.ph{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);padding:0;background:var(--soft);cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.broken img{visibility:hidden}.ph.broken::after{content:attr(data-na);position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mut);padding:8px;text-align:center}
+.x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+.tag{position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;pointer-events:none}
+.drawb{position:absolute;left:6px;bottom:6px;background:var(--card);color:var(--ink);border-color:var(--line)}
+.pdf{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;border:1.5px dashed var(--taupe);background:var(--soft);font-weight:800;font-size:14px;text-align:center;padding:10px;text-decoration:none;overflow-wrap:anywhere}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fb{border-radius:var(--r);padding:16px 18px;margin-top:16px;background:light-dark(#EEF2E4,#2C3722);border:1px solid light-dark(#C9D5B1,#4C5E37)}
+.fb.redo{background:light-dark(#FBEAE4,#43221B);border-color:light-dark(#E8BFB2,#7A3A2C)}
+.fbhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:6px}
+.grade{font-size:26px;font-weight:800}
+.msg{padding:12px 0;border-top:1px solid var(--line)}.msg:first-child{border-top:0}
+.mh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:2px}
+.tmsg .mh b{color:var(--pri)}
+.thform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);font-weight:800}
+.seg input:checked+span{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.seg input:focus-visible+span{outline:3px solid var(--sand);outline-offset:2px}
+.picks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 12px}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;margin-bottom:8px;align-items:start}
+.erow.one{grid-template-columns:minmax(0,1fr) 40px}
+.erow .x{position:static;width:40px;height:44px;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:6px}
+.duerow{display:flex;flex-wrap:wrap;gap:10px}.duerow>div{flex:0 1 220px}
+details.paste{flex:1 1 260px}details.paste summary{cursor:pointer;font-weight:800;min-height:38px;display:flex;align-items:center;color:var(--pri)}
+details.paste textarea{margin:6px 0 8px}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
+.marks{display:inline-flex;gap:6px}
+.mbtn{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:18px;font-weight:800;color:var(--mut);font-family:inherit}
+.mbtn.y.on{background:var(--ok);border-color:var(--ok);color:var(--bg)}.mbtn.n.on{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ans{background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:8px}
+.score{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:800}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{font-size:13px;color:var(--mut);font-weight:800}
+.tbl .link{color:var(--ink);text-align:left;padding:0}
+.spin{width:36px;height:36px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--pri);margin:0 auto 14px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.fcard{transition:none}}
+#lb{position:fixed;inset:0;background:rgba(20,14,10,.9);display:grid;place-items:center;z-index:50;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+#lb img{max-width:100%;max-height:calc(100vh - 80px);border-radius:8px;background:#fff}
+#lb .x{top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));position:fixed;width:44px;height:44px}
+#ann{position:fixed;inset:0;z-index:55;background:#1d1612;color:#F6EBCE;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.anbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;background:#2C221C;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.antools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.sw[aria-pressed=true]{border-color:#F6EBCE}
+.anbar .btn.ghost{color:#F6EBCE;border-color:rgba(246,235,206,.4)}
+.anbar .btn.ghost[aria-pressed=true]{background:#F6EBCE;color:#2C221C}
+.anstage{display:grid;place-items:center;overflow:auto;padding:12px max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px))}
+#annC{max-width:100%;max-height:calc(100dvh - 170px);touch-action:none;background:#fff;border-radius:6px;cursor:crosshair}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:800;z-index:60;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#toast.err{background:var(--red);color:#fff}
+@media(max-width:600px){
+ .tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px;font-weight:700}
+ .stack td:empty{display:none}
+ .erow.two{grid-template-columns:minmax(0,1fr) 40px}.erow.two .x{grid-column:2;grid-row:1}.erow.two>:nth-child(2){grid-column:1}
+ .thform{grid-template-columns:minmax(0,1fr)}
+ .wrow{grid-template-columns:minmax(0,1fr) 26px}.wrow input{grid-column:1}.wrow .mk{grid-column:2;grid-row:1/3}
+}
+.rich{overflow-wrap:anywhere}
+.rich>*:last-child{margin-bottom:0}
+.rich p{margin:0 0 .6em}.rich ul,.rich ol{margin:0 0 .6em;padding-left:1.4em}.rich li{margin-bottom:.25em}
+.rich h1,.rich h2,.rich h3,.rich h4{font-size:17px;margin:.4em 0 .3em}
+.rich code{background:var(--soft);padding:1px 5px;border-radius:5px}
+.rich table{border-collapse:collapse;margin:.4em 0}.rich td,.rich th{border:1px solid var(--line);padding:4px 8px}
+.rich mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.rich mjx-container[display=true]{margin:.5em 0!important;padding:2px 0}
+.prev{border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 4px;background:var(--soft)}
+.prev .lbl{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:4px}
+.qbody{display:grid;gap:6px}
+.pwrow{display:flex;gap:8px}.pwrow input{flex:1}
+.errt{color:var(--red);font-weight:800;min-height:1.4em;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.pwcell{font-family:ui-monospace,Menlo,Consolas,monospace}
+.gpt{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.gpt summary{cursor:pointer;font-weight:800;color:var(--pri);min-height:32px;display:flex;align-items:center}
+.newmsg{background:var(--sand);color:#3A2C23}
+.loginwrap{background:var(--soft);min-height:calc(100vh - 64px)}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+ <button class="brand" data-act="home" aria-label="Homework Desk">
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#E5BF89"/><path d="M7 11c4-1.5 7-1 10 1v14c-3-2-6-2.5-10-1z" fill="#F6EBCE"/><path d="M27 11c-4-1.5-7-1-10 1v14c3-2 6-2.5 10-1z" fill="#FFFDF8"/><path d="M17 12v14" stroke="#6F5849" stroke-width="1.6"/></svg>
+  <span>Homework Desk</span>
+ </button>
+ <div class="who"><select class="langsel" id="langSel" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="kk">KZ</option></select><div class="who" id="who"></div></div>
+</div></header>
+<div id="net" hidden></div>
+<div id="landing"></div>
+<main id="app" hidden><div id="view"></div></main>
+<div id="lb" hidden><img alt=""><button class="x" data-act="lbclose" aria-label="Close">×</button></div>
+<div id="ann" hidden role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" hidden></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false},startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>window.dispatchEvent(new Event('mj-ready')))}}};</script>
+<script>
+{
+/* ---------- translations: [English, Russian, Kazakh] ---------- */
+const TX={
+login:['Log in','Войти','Кіру'],logout:['Log out','Выйти','Шығу'],cancel:['Cancel','Отмена','Болдырмау'],save:['Save','Сохранить','Сақтау'],saved:['Saved','Сохранено','Сақталды'],
+heroTitle:['Your homework, all in one place','Ваши домашние задания в одном месте','Үй тапсырмаларыңыз бір жерде'],
+heroLead:["This is a private site for English, Physics and Mathematics homework. Your tutor posts tasks here just for you. You complete them on the site: translate words, practise flashcards, solve problems and upload a photo of your written solution. Your tutor checks your work and leaves comments.",'Это закрытый сайт для домашних заданий по английскому языку, физике и математике. Репетитор публикует здесь задания лично для вас, а вы выполняете их прямо на сайте: переводите слова, учите карточки, решаете задачи и загружаете фото решения. Репетитор проверяет работу и оставляет комментарии.','Бұл ағылшын тілі, физика және математика бойынша үй тапсырмаларына арналған жабық сайт. Репетитор мұнда тапсырмаларды жеке өзіңізге жариялайды, ал сіз оларды сайттың өзінде орындайсыз: сөздерді аударасыз, карточкаларды жаттайсыз, есеп шығарасыз және шешіміңіздің суретін жүктейсіз. Репетитор жұмысыңызды тексеріп, пікір қалдырады.'],
+heroNote:['Only the tutor and their students can log in. Your tutor gives you your ID and password.','Войти могут только репетитор и его ученики. ID и пароль вам выдаёт репетитор.','Тек репетитор мен оның оқушылары кіре алады. ID мен құпиясөзді сізге репетитор береді.'],
+subjTitle:['What you do in each subject','Что нужно делать по каждому предмету','Әр пән бойынша не істейсіз'],
+en1:['Write the translation of new words','Писать перевод новых слов','Жаңа сөздердің аудармасын жазу'],en2:['Memorise vocabulary with flashcards and quizzes','Учить слова по карточкам и тестам','Сөздерді карточкалар мен тесттер арқылы жаттау'],en3:['Do written tasks by yourself','Выполнять письменные задания самостоятельно','Жазбаша тапсырмаларды өз бетімен орындау'],
+ph1:['Solve the problems in your notebook','Решать задачи в тетради','Есептерді дәптерде шығару'],ph2:['Photograph your working and upload it','Фотографировать решение и загружать его','Шешімді суретке түсіріп, жүктеу'],ph3:["See your tutor's corrections on the photo",'Видеть исправления репетитора прямо на фото','Репетитордың түзетулерін суреттің өзінен көру'],
+ma1:['Work through each problem on paper','Решать каждую задачу на бумаге','Әр есепті қағазға шығару'],ma2:['Upload clear photos of every step','Загружать чёткие фото каждого шага','Әр қадамның анық суретін жүктеу'],ma3:['Get your grade and comments back here','Получать оценку и комментарии здесь','Бағаңыз бен пікірді осы жерден алу'],
+howTitle:['How it works','Как это работает','Бұл қалай жұмыс істейді'],
+s1t:['Your tutor posts a task','Репетитор публикует задание','Репетитор тапсырма жариялайды'],s1d:['Only you see it, on your homework page with its due date.','Его видите только вы — на своей странице со сроком сдачи.','Оны тек сіз көресіз — өз бетіңізде, тапсыру мерзімімен бірге.'],
+s2t:['You do it and send it','Вы выполняете и отправляете','Сіз орындап, жібересіз'],s2d:['Type your answers, practise the cards, add photos of your work, then press Send.','Введите ответы, повторите карточки, добавьте фото работы и нажмите «Отправить».','Жауаптарыңызды жазып, карточкаларды қайталап, жұмысыңыздың суретін қосыңыз да, «Жіберу» батырмасын басыңыз.'],
+s3t:['Your tutor checks it','Репетитор проверяет','Репетитор тексереді'],s3d:['You see a grade, comments and corrections, or a request to redo it.','Вы увидите оценку, комментарии и исправления или просьбу переделать.','Сіз бағаны, пікірлерді және түзетулерді немесе қайта орындау туралы өтінішті көресіз.'],
+footer:['a private homework site','закрытый сайт для домашних заданий','үй тапсырмаларына арналған жабық сайт'],
+note1:['Checked ✓','Проверено ✓','Тексерілді ✓'],note2:['Great work!','Отлично!','Керемет!'],flipSmall:['tap to flip','нажми, чтобы перевернуть','аудару үшін бас'],
+heroAria:["An open exercise book with a maths equation and a physics sketch, a pencil, English flashcards and a tutor's note",'Открытая тетрадь с уравнением и рисунком по физике, карандаш, карточки по английскому и записка репетитора','Теңдеу мен физика сызбасы бар ашық дәптер, қарындаш, ағылшын карточкалары және репетитордың жазбасы'],
+english:['English','Английский язык','Ағылшын тілі'],physics:['Physics','Физика','Физика'],math:['Mathematics','Математика','Математика'],
+st_new:['To do','Сделать','Орындау керек'],st_draft:['Draft','Черновик','Нобай'],st_submitted:['Sent','Отправлено','Жіберілді'],st_checked:['Checked','Проверено','Тексерілді'],st_redo:['Redo','Переделать','Қайта орындау'],late:['Late','С опозданием','Кешіктірілген'],closed:['Closed','Приём закрыт','Қабылдау жабық'],
+due:['Due {0}','Срок: {0}','Мерзімі: {0}'],overdue:['Overdue · was due {0}','Просрочено · срок был {0}','Мерзімі өтті · {0} болатын'],
+opening:['Opening…','Открываем…','Ашылуда…'],checkingWho:['One moment.','Одну секунду.','Бір сәт.'],
+privTitle:['This site is private','Это закрытый сайт','Бұл жабық сайт'],
+privText:['Open it from the link your tutor shared with you, signed in to the Claude account the invitation was sent to.','Откройте его по ссылке от репетитора, войдя в аккаунт Claude, на который пришло приглашение.','Оны репетитор берген сілтеме арқылы, шақыру жіберілген Claude аккаунтына кіріп тұрып ашыңыз.'],
+noIdTitle:['We could not identify your account','Не удалось определить ваш аккаунт','Аккаунтыңызды анықтау мүмкін болмады'],
+noIdText:['Make sure you are signed in to Claude, then open the link again. If this keeps happening, ask your tutor to share the site with your email address.','Убедитесь, что вы вошли в Claude, и откройте ссылку снова. Если это повторяется, попросите репетитора открыть доступ для вашей почты.','Claude-қа кіргеніңізге көз жеткізіп, сілтемені қайта ашыңыз. Бұл қайталана берсе, репетитордан сайтты сіздің поштаңызбен бөлісуін сұраңыз.'],
+backMain:['Back to the main page','На главную','Басты бетке оралу'],
+netSlow:["Can't reach the saved homework yet. Check your connection; what you see may be out of date.",'Пока не удаётся загрузить сохранённые задания. Проверьте подключение — данные могут быть устаревшими.','Сақталған тапсырмаларды әзірге жүктеу мүмкін емес. Интернетті тексеріңіз, көрініп тұрған мәлімет ескірген болуы мүмкін.'],
+netFail:["The homework list couldn't be loaded. Try reopening the page.",'Не удалось загрузить список заданий. Попробуйте открыть страницу заново.','Тапсырмалар тізімі жүктелмеді. Бетті қайта ашып көріңіз.'],
+loginId:['ID','ID','ID'],password:['Password','Пароль','Құпиясөз'],loginHelp:['Students use their ID. Tutors use their email address.','Ученик вводит ID, репетитор — электронную почту.','Оқушы ID енгізеді, мұғалім электрондық поштасын енгізеді.'],
+wrongLogin:['Wrong ID or password.','Неверный ID или пароль.','ID немесе құпиясөз қате.'],tooMany:['Too many attempts. Wait 30 seconds and try again.','Слишком много попыток. Подождите 30 секунд.','Тым көп әрекет. 30 секунд күтіп, қайталаңыз.'],
+checking:['Checking…','Проверяем…','Тексеріп жатырмыз…'],showPw:['Show','Показать','Көрсету'],hidePw:['Hide','Скрыть','Жасыру'],
+forgotT:['Forgot your tutor login? Set a new one','Забыли данные репетитора? Задать новые','Репетитор деректерін ұмыттыңыз ба? Жаңасын орнату'],
+setupT:['Create your tutor login','Создайте вход репетитора','Репетитордың кіру деректерін жасаңыз'],
+setupD:['You will log in as the tutor with this ID and password. Only your own Claude account can do this.','С этими ID и паролем вы будете входить как репетитор. Это возможно только с вашего аккаунта Claude.','Осы ID мен құпиясөз арқылы репетитор ретінде кіресіз. Бұл тек сіздің Claude аккаунтыңыздан мүмкін.'],
+pw2:['Repeat password','Повторите пароль','Құпиясөзді қайталаңыз'],pwMismatch:['The passwords do not match.','Пароли не совпадают.','Құпиясөздер сәйкес емес.'],pwShort:['Use at least 6 characters for the password.','Пароль — минимум 6 символов.','Құпиясөз кемінде 6 таңба болсын.'],
+idBad:['ID: use 3–30 letters, digits, dots, dashes or underscores.','ID: 3–30 букв, цифр, точек, дефисов или подчёркиваний.','ID: 3–30 әріп, сан, нүкте, сызықша немесе астын сызу белгісі.'],idTaken:['This ID is already taken.','Этот ID уже занят.','Бұл ID бос емес.'],
+createLogin:['Save and log in','Сохранить и войти','Сақтап, кіру'],
+hello:['Hello, {0}','Привет, {0}','Сәлем, {0}'],helloAnon:['Hello','Привет','Сәлем'],tabHw:['Homework','Задания','Тапсырмалар'],tabProg:['My progress','Мой прогресс','Менің үлгерімім'],all:['All','Все','Барлығы'],
+sumTodo:['{0} to do','Сделать: {0}','Орындау керек: {0}'],sumRedo:['{0} to redo','Переделать: {0}','Қайта орындау: {0}'],sumSent:['{0} waiting for checking','Ждут проверки: {0}','Тексеруді күтуде: {0}'],sumDone:['{0} checked','Проверено: {0}','Тексерілді: {0}'],
+noHw:['No homework yet','Заданий пока нет','Әзірге тапсырма жоқ'],noHwIn:['Nothing in {0} yet','По предмету «{0}» пока ничего нет','«{0}» пәні бойынша әзірге ештеңе жоқ'],noHwD:['When your tutor posts a task for you, it appears here.','Когда репетитор опубликует для вас задание, оно появится здесь.','Репетитор сізге тапсырма жариялағанда, ол осында пайда болады.'],
+fromTutor:['From your tutor','От репетитора','Репетитордан'],showAll:['Show all ({0})','Показать все ({0})','Барлығын көрсету ({0})'],showLess:['Show less','Свернуть','Азырақ көрсету'],newMsg:['New message','Новое сообщение','Жаңа хабарлама'],
+progDone:['Homework done','Выполнено заданий','Орындалған тапсырмалар'],of:['{0} of {1}','{0} из {1}','{1} ішінен {0}'],
+pSent:['Sent','Отправлено','Жіберілді'],pChecked:['Checked','Проверено','Тексерілді'],pAvg:['Average grade','Средняя оценка','Орташа баға'],pOverdue:['Overdue','Просрочено','Мерзімі өткен'],
+pRecent:['Recent feedback','Последние отзывы','Соңғы пікірлер'],pNone:['No checked homework yet.','Проверенных заданий пока нет.','Тексерілген тапсырма әзірге жоқ.'],pTodo:['Still to do','Ещё нужно сделать','Әлі орындау керек'],pAllDone:['Nothing left to do. Well done!','Всё сделано. Молодец!','Барлығы орындалды. Жарайсыз!'],pQuiz:['Best quiz {0}/{1}','Лучший тест {0}/{1}','Үздік тест {0}/{1}'],
+allHw:['← All homework','← Все задания','← Барлық тапсырмалар'],instructions:['Instructions','Инструкция','Нұсқаулық'],
+translateT:['Translate the words','Переведите слова','Сөздерді аударыңыз'],translateD:['Write the translation next to each word.','Напишите перевод рядом с каждым словом.','Әр сөздің жанына аудармасын жазыңыз.'],
+cardsT:['Flashcards','Карточки','Карточкалар'],modeFlip:['Flip cards','Листать карточки','Карточкаларды аудару'],modeQuiz:['Quiz me','Проверить себя','Өзімді тексеру'],
+knownCount:['{0} of {1} marked as known. Tap a card to see the other side.','Отмечено как выученные: {0} из {1}. Нажмите на карточку, чтобы увидеть обратную сторону.','{1} карточканың {0}-і жатталды деп белгіленді. Екінші жағын көру үшін карточканы басыңыз.'],
+cardN:['Card {0}, tap to flip','Карточка {0}, нажмите, чтобы перевернуть','{0}-карточка, аудару үшін басыңыз'],tapFlip:['Tap to flip','Нажмите, чтобы перевернуть','Аудару үшін басыңыз'],iKnow:['I know this one','Я это знаю','Мен мұны білемін'],
+prev:['← Previous','← Назад','← Алдыңғы'],next:['Next →','Далее →','Келесі →'],
+quizQ:['Card {0} of {1}','Карточка {0} из {1}','{1} карточканың {0}-сі'],quizType:['Type the other side','Введите обратную сторону','Екінші жағын жазыңыз'],check:['Check','Проверить','Тексеру'],
+right:['Correct!','Верно!','Дұрыс!'],wrong:['Not quite. Answer: {0}','Не совсем. Правильно: {0}','Дұрыс емес. Жауабы: {0}'],quizDone:['You got {0} of {1}','Ваш результат: {0} из {1}','Нәтижеңіз: {1} ішінен {0}'],
+quizBest:['Best score: {0} of {1}','Лучший результат: {0} из {1}','Үздік нәтиже: {1} ішінен {0}'],tryAgain:['Try again','Ещё раз','Қайталау'],nextCard:['Next card →','Следующая →','Келесі карточка →'],seeResult:['See result','Результат','Нәтижені көру'],
+tasksT:['Tasks','Задания','Тапсырмалар'],problemsT:['Problems','Задачи','Есептер'],answerTo:['Answer to {0}','Ответ на {0}','{0}-ге жауап'],
+shortAns:['Short answer (optional, your full solution goes in the photos)','Краткий ответ (необязательно, полное решение — на фото)','Қысқа жауап (міндетті емес, толық шешім суретте болады)'],yourAns:['Your answer','Ваш ответ','Сіздің жауабыңыз'],
+photosReq:['Photos of your solution','Фото решения','Шешімнің суреттері'],photosOpt:['Photos (optional)','Фото (необязательно)','Суреттер (міндетті емес)'],
+photosReqD:['Take clear photos of your written work, one page per photo.','Сделайте чёткие фото работы, одна страница на фото.','Жұмысыңыздың анық суретін түсіріңіз, бір суретте бір бет.'],photosOptD:['Add a photo if your tutor asked for one.','Добавьте фото, если репетитор просил.','Репетитор сұраса, сурет қосыңыз.'],
+photoTypes:['JPG or PNG photos from your phone or computer','Фото JPG или PNG с телефона или компьютера','Телефоннан немесе компьютерден JPG не PNG суреттер'],addPhotos:['+ Add photos','+ Добавить фото','+ Сурет қосу'],
+noUpload:["Photo upload isn't available for your account. Ask your tutor to share this site with you as an Editor.",'Загрузка фото недоступна для вашего аккаунта. Попросите репетитора дать вам доступ Editor.','Сіздің аккаунтыңызға сурет жүктеу қолжетімсіз. Репетитордан сізге Editor рұқсатын беруін сұраңыз.'],
+yourPhoto:['Your photo {0}','Ваше фото {0}','Сіздің суретіңіз {0}'],removePhoto:['Remove photo {0}','Удалить фото {0}','{0}-суретті жою'],
+noteT:['Note to your tutor','Заметка для репетитора','Репетиторға жазба'],notePh:['Anything you want to tell your tutor about this homework','Что вы хотите сказать репетитору об этом задании','Осы тапсырма туралы репетиторға айтқыңыз келетін нәрсе'],
+optional:['(optional)','(необязательно)','(міндетті емес)'],
+send:['Send to tutor','Отправить репетитору','Репетиторға жіберу'],sendAgain:['Send again','Отправить снова','Қайта жіберу'],saveDraft:['Save draft','Сохранить черновик','Нобайды сақтау'],lastSent:['Last sent {0}','Отправлено {0}','Соңғы рет жіберілді: {0}'],
+lockedMsg:['The deadline has passed and your tutor is no longer accepting this homework.','Срок прошёл, репетитор больше не принимает это задание.','Мерзімі өтті, репетитор бұл тапсырманы енді қабылдамайды.'],
+lateWarn:['The deadline has passed. You can still send it, but it will be marked late.','Срок прошёл. Отправить можно, но работа будет отмечена как сданная с опозданием.','Мерзімі өтті. Жіберуге болады, бірақ жұмыс кешіктірілген деп белгіленеді.'],
+fbRedo:['Your tutor asked you to redo this','Репетитор просит переделать','Репетитор қайта орындауды сұрады'],fbChecked:['Checked by your tutor','Проверено репетитором','Репетитор тексерді'],
+fbStale:['you sent a new version after this','после этого вы отправили новую версию','осыдан кейін сіз жаңа нұсқа жібердіңіз'],fbPhotos:["Your tutor's marks on your photos",'Пометки репетитора на ваших фото','Репетитордың суреттеріңіздегі белгілері'],
+correctT:['Correct','Верно','Дұрыс'],wrongT:['Not correct','Неверно','Дұрыс емес'],
+sentOk:['Sent to your tutor','Отправлено репетитору','Репетиторға жіберілді'],draftOk:['Draft saved','Черновик сохранён','Нобай сақталды'],
+photoRemoved:['Photo removed. Save or send to keep this change.','Фото удалено. Сохраните или отправьте, чтобы изменение сохранилось.','Сурет жойылды. Өзгерісті сақтау үшін сақтаңыз немесе жіберіңіз.'],
+photosAdded:['Photos added and draft saved. Press Send when you are ready.','Фото добавлены, черновик сохранён. Нажмите «Отправить», когда будете готовы.','Суреттер қосылып, нобай сақталды. Дайын болғанда «Жіберу» батырмасын басыңыз.'],
+uploading:['Uploading {0} of {1}…','Загрузка {0} из {1}…','Жүктелуде: {1} ішінен {0}…'],
+gone:['This task is no longer here','Этого задания больше нет','Бұл тапсырма енді жоқ'],goneD:['Your tutor may have removed it.','Возможно, репетитор его удалил.','Репетитор оны жойған болуы мүмкін.'],backHw:['Back to homework','К заданиям','Тапсырмаларға оралу'],
+thTitle:['Questions for your tutor','Вопросы репетитору','Репетиторға сұрақтар'],thTitleT:['Messages with {0}','Переписка: {0}','{0}: хабарламалар'],
+thD:['Only you and your tutor see these.','Их видите только вы и репетитор.','Мұны тек сіз бен репетитор көресіз.'],thDT:['Only you and this student see these.','Их видите только вы и этот ученик.','Мұны тек сіз бен осы оқушы көресіз.'],
+thLoading:['Loading messages…','Загрузка сообщений…','Хабарламалар жүктелуде…'],thFail:["Messages can't be loaded right now.",'Сейчас не удаётся загрузить сообщения.','Хабарламаларды қазір жүктеу мүмкін емес.'],thNone:['No messages yet.','Сообщений пока нет.','Әзірге хабарлама жоқ.'],
+thPhT:['Write to this student…','Напишите ученику…','Оқушыға жазыңыз…'],thPhS:['Ask your tutor a question about this task…','Задайте репетитору вопрос по заданию…','Осы тапсырма туралы репетиторға сұрақ қойыңыз…'],
+thNoUid:["This student hasn't logged in yet, so messages aren't available.",'Ученик ещё не входил на сайт, поэтому сообщения недоступны.','Оқушы әлі сайтқа кірмеген, сондықтан хабарламалар қолжетімсіз.'],
+thWrite:['Write a message','Написать сообщение','Хабарлама жазу'],post:['Send','Отправить','Жіберу'],del:['Delete','Удалить','Жою'],delQ:['Delete?','Удалить?','Жою керек пе?'],
+tutor:['Tutor','Репетитор','Репетитор'],student:['Student','Ученик','Оқушы'],tutorAdmin:['Tutor · admin','Репетитор · админ','Репетитор · әкімші'],
+eSaveT:["Couldn't save. Reload the page and try again.",'Не удалось сохранить. Обновите страницу и попробуйте снова.','Сақталмады. Бетті жаңартып, қайта көріңіз.'],
+eViewOnly:["Couldn't save: your account can only view this site. Ask your tutor to share it with you as an Editor.",'Не удалось сохранить: ваш аккаунт может только просматривать сайт. Попросите репетитора дать доступ Editor.','Сақталмады: аккаунтыңыз сайтты тек көре алады. Репетитордан Editor рұқсатын беруін сұраңыз.'],
+eFull:['Storage is full. Tell your tutor.','Хранилище заполнено. Сообщите репетитору.','Жад толды. Репетиторға хабарлаңыз.'],eType:['This file type is not supported. Try a JPG or PNG photo.','Этот тип файла не поддерживается. Попробуйте фото JPG или PNG.','Бұл файл түрі қолдау көрсетілмейді. JPG не PNG суретін қолданып көріңіз.'],
+eBig:['That file is too big. Try a smaller photo.','Файл слишком большой. Попробуйте фото поменьше.','Файл тым үлкен. Кішірек сурет қолданып көріңіз.'],eRate:['Too many saves at once. Wait a moment and try again.','Слишком много сохранений. Подождите немного.','Тым көп сақтау әрекеті. Сәл күтіп, қайталаңыз.'],
+eNet:["Couldn't save. Check your connection and try again.",'Не удалось сохранить. Проверьте подключение и попробуйте снова.','Сақталмады. Интернетті тексеріп, қайта көріңіз.'],
+myStudents:['Your students','Ваши ученики','Сіздің оқушыларыңыз'],newTask:['+ New task','+ Новое задание','+ Жаңа тапсырма'],
+tSummary:['Students: {0} · Tasks: {1} · To check: {2}','Учеников: {0} · Заданий: {1} · На проверку: {2}','Оқушылар: {0} · Тапсырмалар: {1} · Тексеруге: {2}'],
+tabCheck:['To check','На проверку','Тексеруге'],tabTasks:['Tasks','Задания','Тапсырмалар'],tabStudents:['Students','Ученики','Оқушылар'],tabNews:['Announcements','Объявления','Хабарландырулар'],
+sentAt:['sent {0}','отправлено {0}','жіберілді {0}'],checkBtn:['Check →','Проверить →','Тексеру →'],openBtn:['Open →','Открыть →','Ашу →'],replyBtn:['Reply →','Ответить →','Жауап беру →'],asked:['asked a question','задал вопрос','сұрақ қойды'],
+nothingCheck:['Nothing waiting for you','Нет работ на проверку','Сізді күтіп тұрған ештеңе жоқ'],nothingCheckD:['When a student sends work or asks a question, it appears here.','Когда ученик отправит работу или задаст вопрос, это появится здесь.','Оқушы жұмыс жібергенде не сұрақ қойғанда, ол осында пайда болады.'],
+allSubj:['All subjects','Все предметы','Барлық пәндер'],sentOfChecked:['{0} of {1} sent · {2} checked','Отправили {0} из {1} · проверено {2}','{1} оқушының {0}-і жіберді · {2} тексерілді'],
+noTasks:['No tasks yet','Заданий пока нет','Әзірге тапсырма жоқ'],noTasksD:['Press “New task” to post the first homework.','Нажмите «Новое задание», чтобы опубликовать первое.','Алғашқы тапсырманы жариялау үшін «Жаңа тапсырма» батырмасын басыңыз.'],
+forWho:['For: {0}','Для: {0}','Кімге: {0}'],allStudents:['All students','Все ученики','Барлық оқушылар'],
+thName:['Name','Имя','Аты'],thLogin:['ID','ID','ID'],thSent:['Sent','Отправлено','Жіберілді'],thChecked:['Checked','Проверено','Тексерілді'],thStatus:['Status','Статус','Күйі'],thStudent:['Student','Ученик','Оқушы'],
+loggedIn:['Has logged in','Входил','Кірген'],notLogged:['Not logged in yet','Ещё не входил','Әлі кірмеген'],lastLogin:['Last logged in {0}','Последний вход {0}','Соңғы кіру {0}'],
+noStudents:['No students yet','Учеников пока нет','Әзірге оқушы жоқ'],noStudentsD:['Add your first student below.','Добавьте первого ученика ниже.','Алғашқы оқушыны төменде қосыңыз.'],
+addStuT:['Add a student','Добавить ученика','Оқушы қосу'],
+addStuD:['Make up an ID and password, then give them to the student.','Придумайте ID и пароль и передайте их ученику.','ID мен құпиясөз ойлап тауып, оларды оқушыға беріңіз.'],
+fullName:['Full name','Имя и фамилия','Аты-жөні'],genPw:['Generate','Создать','Жасау'],createStu:['Create student','Создать ученика','Оқушы жасау'],
+stuCreated:['Student created. Give them the ID and password.','Ученик создан. Передайте ему ID и пароль.','Оқушы жасалды. Оған ID мен құпиясөзді беріңіз.'],
+accessT:['Giving students access','Доступ для учеников','Оқушыларға рұқсат беру'],
+accessP:["Each student needs a free Claude account. Use the <b>Share</b> button at the top of this page and add the student's email with <b>Editor</b> access, so they can save answers and upload photos. Then the student opens the link and logs in with the ID and password you created.","Каждому ученику нужен бесплатный аккаунт Claude. Нажмите <b>Share</b> вверху страницы и добавьте почту ученика с доступом <b>Editor</b>, чтобы он мог сохранять ответы и загружать фото. Затем ученик открывает ссылку и входит с ID и паролем, которые вы создали.","Әр оқушыға тегін Claude аккаунты керек. Беттің жоғарғы жағындағы <b>Share</b> батырмасын басып, оқушының поштасын <b>Editor</b> рұқсатымен қосыңыз, сонда ол жауаптарын сақтап, сурет жүктей алады. Содан кейін оқушы сілтемені ашып, сіз жасаған ID мен құпиясөз арқылы кіреді."],
+accessNote:['Editors can also change the page itself, so share it only with your students.','Редакторы могут менять и саму страницу, поэтому делитесь только со своими учениками.','Редакторлар беттің өзін де өзгерте алады, сондықтан тек өз оқушыларыңызбен бөлісіңіз.'],
+tutorAcc:['Your tutor login','Ваш вход репетитора','Репетитордың кіру деректері'],tutorName:['Your name, as students see it','Ваше имя, как его видят ученики','Оқушыларға көрінетін атыңыз'],
+newPwOpt:['New password (leave empty to keep it)','Новый пароль (оставьте пустым, чтобы не менять)','Жаңа құпиясөз (өзгертпесеңіз, бос қалдырыңыз)'],
+namePh:['e.g. Ms Aliya','например, Алия Сериковна','мысалы, Әлия Серікқызы'],
+studentLogin:['Login details','Данные для входа','Кіру деректері'],newTaskFor:['+ New task for this student','+ Задание этому ученику','+ Осы оқушыға тапсырма'],
+deleteStu:['Delete student','Удалить ученика','Оқушыны жою'],delAgain:['Click again to delete','Нажмите ещё раз, чтобы удалить','Жою үшін тағы басыңыз'],
+stuDeleted:['Student deleted. Also remove them in the Share menu.','Ученик удалён. Также уберите его в меню Share.','Оқушы жойылды. Оны Share мәзірінен де өшіріңіз.'],
+notFound:['Student not found','Ученик не найден','Оқушы табылмады'],
+newsPh:['Write an announcement…','Напишите объявление…','Хабарландыру жазыңыз…'],newsTo:['Show to','Кому показать','Кімге көрсету'],newsPost:['Post announcement','Опубликовать объявление','Хабарландыруды жариялау'],
+newsNone:['No announcements yet.','Объявлений пока нет.','Әзірге хабарландыру жоқ.'],newsPosted:['Announcement posted','Объявление опубликовано','Хабарландыру жарияланды'],newsNew:['New announcement','Новое объявление','Жаңа хабарландыру'],
+backHome:['← Home','← Главная','← Басты бет'],editTask:['Edit','Изменить','Өзгерту'],duplicate:['Duplicate','Копировать','Көшірмесін жасау'],photoRequired:['Photo required','Нужно фото','Сурет міндетті'],
+closesAt:['Closes at deadline','Закрывается в срок','Мерзімде жабылады'],studentsT:['Students','Ученики','Оқушылар'],
+noAssigned:['Nobody has been given this task yet.','Это задание пока никому не назначено.','Бұл тапсырма әзірге ешкімге берілмеген.'],
+wordsT:['Words to translate','Слова для перевода','Аударылатын сөздер'],thWord:['Word','Слово','Сөз'],thYourTr:['Your translation','Ваш перевод','Сіздің аудармаңыз'],thFront:['Front','Лицевая сторона','Алдыңғы жағы'],thBack:['Back','Обратная сторона','Артқы жағы'],
+back:['← Back','← Назад','← Артқа'],editT:['Edit task','Изменить задание','Тапсырманы өзгерту'],newT:['New task','Новое задание','Жаңа тапсырма'],subject:['Subject','Предмет','Пән'],title:['Title','Название','Атауы'],
+titlePh:['e.g. Quadratic equations','например, Квадратные уравнения','мысалы, Квадрат теңдеулер'],dueLbl:['Due date','Срок сдачи','Тапсыру мерзімі'],timeLbl:['Time','Время','Уақыты'],
+afterDue:['After the due date','После срока','Мерзім өткен соң'],lateAccept:['Accept work and mark it late','Принимать и отмечать опоздание','Қабылдап, кешіктірілген деп белгілеу'],lateLock:['Stop accepting work','Больше не принимать','Қабылдауды тоқтату'],
+noteLbl:['Instructions','Инструкция','Нұсқаулық'],notePhT:['What should the student do?','Что должен сделать ученик?','Оқушы не істеуі керек?'],
+attLbl:['Pictures or a PDF worksheet','Картинки или PDF с заданием','Суреттер немесе PDF тапсырма парағы'],addFiles:['+ Add files','+ Добавить файлы','+ Файл қосу'],removeFile:['Remove file','Удалить файл','Файлды жою'],
+whoLbl:['Which students get this task','Каким ученикам это задание','Тапсырма қай оқушыларға беріледі'],whoAllNew:['All students, including ones you add later','Всем ученикам, включая будущих','Барлық оқушыларға, кейін қосылатындарға да'],
+needWho:['Choose at least one student','Выберите хотя бы одного ученика','Кемінде бір оқушы таңдаңыз'],noStuYet:['Add students first in the Students tab.','Сначала добавьте учеников во вкладке «Ученики».','Алдымен «Оқушылар» бөлімінде оқушы қосыңыз.'],
+secWordsD:['The student types the translation of each word. The second box is the right answer: only you see it, to help you check.','Ученик пишет перевод каждого слова. Во втором поле — правильный ответ: его видите только вы, он помогает при проверке.','Оқушы әр сөздің аудармасын жазады. Екінші өрісте дұрыс жауап тұрады: оны тек сіз көресіз, ол тексеруге көмектеседі.'],
+secCardsT:['Flashcards for memorising','Карточки для запоминания','Жаттауға арналған карточкалар'],
+secCardsD:['The student flips each card or takes a quiz: they see the front and type the back.','Ученик листает карточки или проходит тест: видит лицевую сторону и вводит обратную.','Оқушы карточкаларды аударады немесе тест тапсырады: алдыңғы жағын көріп, артқы жағын жазады.'],
+secTasksT:['Tasks to do by themselves','Задания для самостоятельной работы','Өз бетімен орындайтын тапсырмалар'],secTasksD:['Each task gets its own answer box.','У каждого задания своё поле для ответа.','Әр тапсырманың өз жауап өрісі болады.'],
+secProbD:['The student solves these on paper and uploads photos. They can also type a short answer.','Ученик решает на бумаге и загружает фото. Можно также ввести краткий ответ.','Оқушы есептерді қағазда шығарып, суретін жүктейді. Қысқа жауап та жаза алады.'],
+addWord:['+ Add word','+ Добавить слово','+ Сөз қосу'],addCard:['+ Add card','+ Добавить карточку','+ Карточка қосу'],addTask:['+ Add task','+ Добавить задание','+ Тапсырма қосу'],addProb:['+ Add problem','+ Добавить задачу','+ Есеп қосу'],
+pasteList:['Paste a whole list','Вставить целый список','Тұтас тізімді қою'],pasteHelpW:['One per line, like: apple - translation','По одному в строке, например: apple - яблоко','Әр жолға біреуден, мысалы: apple - алма'],
+pasteHelpC:['One per line, like: front - back','По одному в строке: лицевая - обратная','Әр жолға біреуден: алдыңғы - артқы'],pasteAdd:['Add to the list','Добавить в список','Тізімге қосу'],pastedN:['Added: {0}','Добавлено: {0}','Қосылды: {0}'],
+wordPh:['Word or phrase','Слово или фраза','Сөз немесе тіркес'],trPh:['Translation (only you see it)','Перевод (видите только вы)','Аударма (тек сізге көрінеді)'],frontPh:['Front','Лицевая','Алдыңғы'],backPh:['Back','Обратная','Артқы'],
+taskN:['Task {0}','Задание {0}','{0}-тапсырма'],probN:['Problem {0}','Задача {0}','{0}-есеп'],remove:['Remove','Удалить','Жою'],
+gptT:['Paste problems from ChatGPT','Вставить задачи из ChatGPT','ChatGPT-ден есептерді қою'],
+gptD:["In ChatGPT, press the Copy button under the answer and paste it here. Formulas are shown as real maths, the problems are split up automatically, and an answers section, if there is one, goes into your private answer key.",'В ChatGPT нажмите кнопку «Копировать» под ответом и вставьте сюда. Формулы будут показаны как настоящие, задачи разделятся автоматически, а раздел с ответами, если он есть, попадёт в ваш личный ключ ответов.','ChatGPT-де жауаптың астындағы «Көшіру» батырмасын басып, осында қойыңыз. Формулалар нағыз математика түрінде көрсетіледі, есептер автоматты түрде бөлінеді, ал жауаптар бөлімі болса, ол сіздің жеке жауап кілтіңізге түседі.'],
+gptPh:['Paste the ChatGPT answer here','Вставьте сюда ответ ChatGPT','ChatGPT жауабын осында қойыңыз'],gptBtn:['Split into problems','Разделить на задачи','Есептерге бөлу'],
+gptDone:['Added {0} problems.','Добавлено задач: {0}.','Қосылған есептер: {0}.'],gptKey:[' Answers went to your answer key.',' Ответы добавлены в ключ.',' Жауаптар кілтке қосылды.'],
+keyLbl:['Answer key (only you see it)','Ключ ответов (видите только вы)','Жауап кілті (тек сізге көрінеді)'],keyPh:['Answers or solutions to help you check','Ответы или решения для проверки','Тексеруге көмектесетін жауаптар не шешімдер'],
+previewL:['How the student sees it','Как увидит ученик','Оқушыға қалай көрінеді'],
+mathTip:['Formulas: \\(x^2\\) inside a line, \\[ … \\] on their own line.','Формулы: \\(x^2\\) внутри строки, \\[ … \\] отдельной строкой.','Формулалар: жол ішінде \\(x^2\\), бөлек жолда \\[ … \\].'],
+photoMust:['The student must upload a photo of their written work','Ученик должен загрузить фото работы','Оқушы жазбаша жұмысының суретін жүктеуі керек'],
+saveChanges:['Save changes','Сохранить изменения','Өзгерістерді сақтау'],postTask:['Post task','Опубликовать задание','Тапсырманы жариялау'],deleteTask:['Delete task','Удалить задание','Тапсырманы жою'],
+orderWarn:['Changing the order of words or problems after students have answered can mix up their answers.','Если изменить порядок слов или задач после ответов учеников, ответы могут перепутаться.','Оқушылар жауап бергеннен кейін сөздердің не есептердің ретін өзгертсеңіз, жауаптар шатасуы мүмкін.'],
+needTitle:['Give the task a title first','Сначала укажите название','Алдымен тапсырманың атауын жазыңыз'],needContent:['Add instructions, words, cards or problems first','Сначала добавьте инструкцию, слова, карточки или задачи','Алдымен нұсқаулық, сөздер, карточкалар не есептер қосыңыз'],
+taskUpd:['Task updated','Задание обновлено','Тапсырма жаңартылды'],taskPosted:['Task posted','Задание опубликовано','Тапсырма жарияланды'],taskDeleted:['Task deleted','Задание удалено','Тапсырма жойылды'],
+copyOf:['{0} (copy)','{0} (копия)','{0} (көшірме)'],dupNote:['This is a copy. Choose the students, change what you need and post it.','Это копия. Выберите учеников, измените что нужно и опубликуйте.','Бұл көшірме. Оқушыларды таңдап, керегін өзгертіп, жариялаңыз.'],
+notStarted:['This student has not started this task yet.','Ученик ещё не начал это задание.','Оқушы бұл тапсырманы әлі бастаған жоқ.'],
+sentLbl:['Sent {0}','Отправлено {0}','Жіберілді {0}'],draftOnly:['Not sent yet, this is a draft','Ещё не отправлено, это черновик','Әлі жіберілмеген, бұл нобай'],
+translationsT:['Translations','Переводы','Аудармалар'],autoTick:['Answers that match your translation are already ticked. Change any mark you disagree with.','Ответы, совпадающие с вашим переводом, уже отмечены. Измените любую отметку, если не согласны.','Сіздің аудармаңызбен сәйкес келетін жауаптар белгіленіп қойылды. Келіспесеңіз, кез келген белгіні өзгертіңіз.'],
+thAnswer:["Student's answer",'Ответ ученика','Оқушының жауабы'],thMark:['Mark','Отметка','Белгі'],noAnswer:['no answer','нет ответа','жауап жоқ'],
+cardsKnown:['Marked {0} of {1} cards as known.','Отметил как выученные {0} из {1} карточек.','{1} карточканың {0}-ін жатталды деп белгіледі.'],noTyped:['no typed answer','нет текстового ответа','жазбаша жауап жоқ'],
+photosT:['Photos','Фото','Суреттер'],noPhotos:['No photos uploaded.','Фото не загружены.','Сурет жүктелмеген.'],
+drawHint:['Press “Draw” on a photo to mark mistakes on it. The student sees your marks once you check the work.','Нажмите «Рисовать» на фото, чтобы отметить ошибки. Ученик увидит пометки после проверки.','Қателерді белгілеу үшін суреттегі «Сызу» батырмасын басыңыз. Оқушы белгілерді жұмыс тексерілген соң көреді.'],
+draw:['✎ Draw','✎ Рисовать','✎ Сызу'],marked:['Marked','С пометками','Белгіленген'],stuNote:["Student's note",'Заметка ученика','Оқушының жазбасы'],keyT:['Your answer key','Ваш ключ ответов','Сіздің жауап кілтіңіз'],
+yourFb:['Your feedback','Ваш отзыв','Сіздің пікіріңіз'],gradeLbl:['Grade or score','Оценка или баллы','Баға немесе ұпай'],gradePh:['e.g. 5 or 9/10','например, 5 или 9/10','мысалы, 5 не 9/10'],
+commentLbl:['Comment for the student','Комментарий для ученика','Оқушыға пікір'],commentPh:['What went well, what to fix','Что получилось, что исправить','Не жақсы шықты, нені түзету керек'],
+markChecked:['Mark as checked','Отметить как проверено','Тексерілді деп белгілеу'],askRedo:['Ask to redo','Попросить переделать','Қайта орындауды сұрау'],
+lastSaved:['Last saved {0} as “{1}”.','Последнее сохранение {0}: «{1}».','Соңғы сақталуы {0}: «{1}».'],
+scoreWords:['Words: {0} of {1} correct','Слова: верно {0} из {1}','Сөздер: {1} ішінен {0} дұрыс'],scoreAns:['Answers: {0} of {1} correct','Ответы: верно {0} из {1}','Жауаптар: {1} ішінен {0} дұрыс'],
+unmarked:['({0} unmarked)','(без отметки: {0})','(белгіленбеген: {0})'],quizScore:['Flashcard quiz: best {0} of {1}','Тест по карточкам: лучший результат {0} из {1}','Карточка тесті: үздік нәтиже {1} ішінен {0}'],
+sentBack:['Sent back for redo','Отправлено на доработку','Қайта орындауға жіберілді'],markedOk:['Marked as checked','Отмечено как проверено','Тексерілді деп белгіленді'],nextIs:['Next: {0}','Следующий: {0}','Келесі: {0}'],
+annTitle:['Mark the photo','Пометки на фото','Суретке белгі қою'],red:['Red','Красный','Қызыл'],green:['Green','Зелёный','Жасыл'],blue:['Blue','Синий','Көк'],
+thin:['Thin','Тонкая','Жіңішке'],thick:['Thick','Толстая','Жуан'],undo:['Undo','Отменить','Кері қайтару'],clear:['Clear','Очистить','Тазалау'],saveMarks:['Save marks','Сохранить','Белгілерді сақтау'],
+marksSaved:['Marks saved. The student sees them once the work is checked.','Пометки сохранены. Ученик увидит их после проверки.','Белгілер сақталды. Оқушы оларды жұмыс тексерілген соң көреді.'],
+loadingImg:['Loading photo…','Загрузка фото…','Сурет жүктелуде…'],imgFail:["This photo can't be opened for drawing.",'Не удалось открыть фото для рисования.','Бұл суретті сызу үшін ашу мүмкін болмады.'],
+close:['Close','Закрыть','Жабу'],photoBig:['Enlarged photo','Увеличенное фото','Үлкейтілген сурет'],taskPic:['Task picture','Картинка к заданию','Тапсырма суреті'],studentPhoto:['Student photo','Фото ученика','Оқушының суреті'],
+picNA:['Picture unavailable','Изображение недоступно','Сурет қолжетімсіз'],sections:['Sections','Разделы','Бөлімдер'],
+};
+Object.assign(TX,{
+ncTitle:["This site isn't connected yet",'Сайт ещё не подключён','Сайт әлі қосылмаған'],
+ncText:['The tutor needs to paste the Firebase settings into config.js. See the setup guide.','Репетитору нужно вставить настройки Firebase в файл config.js — см. инструкцию.','Репетитор Firebase баптауларын config.js файлына қоюы керек — нұсқаулықты қараңыз.'],
+noAccTitle:["This account isn't a student here",'Этот аккаунт не зарегистрирован как ученик','Бұл аккаунт мұнда оқушы ретінде тіркелмеген'],
+noAccText:['Ask your tutor to check your ID and password.','Попросите репетитора проверить ваш ID и пароль.','Репетитордан ID мен құпиясөзіңізді тексеруін сұраңыз.'],
+recentLogin:['For safety, log out and log in again, then change the password.','Для безопасности выйдите и войдите снова, затем смените пароль.','Қауіпсіздік үшін шығып, қайта кіріңіз, содан кейін құпиясөзді өзгертіңіз.'],
+pwUnknown:["The old password isn't saved, so it can't be changed here. Delete the student and create them again.",'Старый пароль не сохранён, поэтому его нельзя сменить здесь. Удалите ученика и создайте заново.','Ескі құпиясөз сақталмаған, сондықтан оны мұнда өзгерту мүмкін емес. Оқушыны жойып, қайта жасаңыз.'],
+stuDelPartial:['Removed from the site. Also delete their login in Firebase → Authentication.','Удалён с сайта. Также удалите его вход в Firebase → Authentication.','Сайттан жойылды. Оның кіру деректерін Firebase → Authentication бөлімінен де жойыңыз.'],
+stuDeleted:['Student deleted.','Ученик удалён.','Оқушы жойылды.'],
+idFixed:["The ID can't be changed. To use a different ID, delete the student and create them again.",'ID изменить нельзя. Чтобы сменить ID, удалите ученика и создайте заново.','ID-ді өзгерту мүмкін емес. Басқа ID керек болса, оқушыны жойып, қайта жасаңыз.'],
+addStuD:["Make up an ID and password, then give them to the student. They log in at this site's link.",'Придумайте ID и пароль и передайте их ученику. Он входит по ссылке этого сайта.','ID мен құпиясөз ойлап тауып, оқушыға беріңіз. Ол осы сайттың сілтемесі арқылы кіреді.'],
+tutorAccD:['You log in with the ID “{0}”.','Вы входите с ID «{0}».','Сіз «{0}» ID-імен кіресіз.'],
+permDenied:["You don't have access to this. Log out and log in again.",'Нет доступа. Выйдите и войдите снова.','Рұқсат жоқ. Шығып, қайта кіріңіз.'],
+yourNameQ:['How should students see your name?','Как ученикам называть вас?','Оқушыларға атыңыз қалай көрінсін?'],
+eBig:['That file is too big. Use a photo, or a PDF under 650 KB.','Файл слишком большой. Используйте фото или PDF до 650 КБ.','Файл тым үлкен. Суретті немесе 650 КБ-тан кіші PDF-ті қолданыңыз.'],
+});
+const LANGS=['en','ru','kk'],LOC={en:'en-GB',ru:'ru-RU',kk:'kk-KZ'};
+let lang=(()=>{try{const s=localStorage.getItem('hd-lang');if(LANGS.includes(s))return s}catch{}const n=(navigator.language||'').slice(0,2).toLowerCase();return n==='ru'?'ru':n==='kk'?'kk':'en'})();
+const t=(k,...a)=>{const e=TX[k];const s=e?(e[LANGS.indexOf(lang)]||e[0]):k;return s.replace(/\{(\d)\}/g,(_,i)=>a[+i]??'')};
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const okId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{6,100}$/.test(id);
+const blobUrl=id=>'/_blob/'+id;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const arr=a=>Array.isArray(a)?a:[];
+const SUBJ=['english','physics','math'];
+const pad=n=>String(n).padStart(2,'0');
+const KK_M=['қаң.','ақп.','нау.','сәу.','мам.','мау.','шіл.','там.','қыр.','қаз.','қар.','жел.'],KK_D=['жс','дс','сс','ср','бс','жм','сб'];
+const fmtDay=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return'';const[y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);if(lang==='kk')return KK_D[dt.getDay()]+', '+d+' '+KK_M[m-1];return dt.toLocaleDateString(LOC[lang],{weekday:'short',day:'numeric',month:'short'})};
+const fmtAt=ms=>{if(!ms)return'';const dt=new Date(ms);if(lang==='kk')return dt.getDate()+' '+KK_M[dt.getMonth()]+', '+pad(dt.getHours())+':'+pad(dt.getMinutes());return dt.toLocaleString(LOC[lang],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+const norm=s=>String(s||'').trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+const matches=(ans,key)=>{const a=norm(ans);if(!a)return false;return String(key||'').split(/[,;\/]/).map(norm).filter(Boolean).includes(a)||a===norm(key)};
+const numGrade=g=>{const s=String(g||'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(s)?+s:null};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+
+/* ---------- logins & photos ---------- */
+const normLogin=s=>String(s||'').trim().toLowerCase();
+const validLogin=s=>/^[a-z0-9._-]{3,30}$/.test(s);
+const EMAIL=id=>normLogin(id)+'@example.com';
+const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';const r=crypto.getRandomValues(new Uint8Array(14));return[...r].map(x=>c[x%c.length]).join('')};
+const phCache=new Map();
+function photoSrc(id){if(!okId(id)||!S.db)return Promise.resolve(null);if(!phCache.has(id))phCache.set(id,S.db.doc('photos/'+id).get().then(s=>s.exists?String(s.data().data||''):null).catch(()=>null));return phCache.get(id)}
+function loadPhotos(root=document){root.querySelectorAll('img[data-ph]:not([data-l])').forEach(img=>{img.dataset.l='1';photoSrc(img.dataset.ph).then(src=>{if(src&&/^data:image\//.test(src))img.src=src;else{const p=img.closest('.ph');if(p){p.dataset.na=t('picNA');p.classList.add('broken')}}})})}
+new MutationObserver(()=>loadPhotos()).observe(document.body,{childList:true,subtree:true});
+async function savePhoto(data,forWhom){if(data.length>950000)throw{code:'too_large'};const r=await S.db.collection('photos').add({owner:S.uid,for:forWhom||S.uid,data,at:Date.now()});phCache.set(r.id,Promise.resolve(data));return r.id}
+async function toJpeg(file){let bmp;try{bmp=await createImageBitmap(file)}catch{throw{code:'unsupported_type'}}
+ for(const[max,q]of[[1600,.82],[1400,.75],[1200,.7],[1000,.62],[800,.6]]){const k=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<900000)return d}
+ throw{code:'too_large'}}
+const readData=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+async function uploadFiles(files,allowPdf,onEach,forWhom){const out=[];let i=0;
+ for(const f of files){i++;onEach?.(i,files.length);
+  if(f.type==='application/pdf'){if(!allowPdf)continue;const d=await readData(f);out.push({id:await savePhoto(d,forWhom),k:'pdf',n:f.name.slice(0,60)});continue}
+  out.push({id:await savePhoto(await toJpeg(f),forWhom),k:'img',n:f.name.slice(0,60)})}
+ return out}
+async function openPdf(id){const w=window.open('','_blank');const src=await photoSrc(id);if(!src){w?.close();return}const bin=atob(src.split(',')[1]||'');const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));if(w)w.location=url;else location.href=url}
+
+/* ---------- rich text (Markdown + maths from ChatGPT) ---------- */
+const richDone=new WeakMap();let mjReady=false,mjChain=Promise.resolve(),mjPend=[];
+const Rich=(src,cls='')=>`<div class="rich ${cls}" data-rich="${esc(src)}"><div class="pre">${esc(src)}</div></div>`;
+function richHtml(src){
+ const math=[];const put=(tex,disp)=>{math.push({tex,disp});return'@@MX'+(math.length-1)+'@@'};
+ let s=String(src||'').replace(/\$\$([\s\S]+?)\$\$/g,(_,m)=>put(m,true)).replace(/\\\[([\s\S]+?)\\\]/g,(_,m)=>put(m,true)).replace(/\\\(([\s\S]+?)\\\)/g,(_,m)=>put(m,false))
+  .replace(/(^|[^\\$\w])\$([^\s$](?:[^$\n]*?[^\s$\\])?)\$(?!\d)/g,(_,pre,m)=>pre+put(m,false));
+ let html=window.marked.parse(s,{gfm:true,breaks:true});
+ html=window.DOMPurify.sanitize(html,{FORBID_TAGS:['style','form','input','button','textarea','select','iframe','img','video','audio'],FORBID_ATTR:['style']});
+ return html.replace(/(<br\s*\/?>\s*)?@@MX(\d+)@@(\s*<br\s*\/?>)?/g,(_,b1,i,b2)=>{const m=math[+i];return m.disp?'\\['+esc(m.tex)+'\\]':(b1||'')+'\\('+esc(m.tex)+'\\)'+(b2||'')})}
+function hydrate(root=document){
+ if(!window.marked?.parse||!window.DOMPurify?.sanitize)return;
+ const els=[...root.querySelectorAll('[data-rich]')].filter(e=>richDone.get(e)!==e.dataset.rich);
+ for(const el of els){if(mjReady&&richDone.has(el))try{window.MathJax.typesetClear([el])}catch{}try{el.innerHTML=richHtml(el.dataset.rich)}catch{el.innerHTML='<div class="pre">'+esc(el.dataset.rich)+'</div>'}richDone.set(el,el.dataset.rich)}
+ if(els.length)typeset(els)}
+function typeset(els){if(!mjReady){mjPend.push(...els);return}mjChain=mjChain.then(()=>window.MathJax.typesetPromise(els.filter(e=>e.isConnected))).catch(()=>{})}
+window.addEventListener('mj-ready',()=>{mjReady=true;const p=mjPend.splice(0);if(p.length)typeset(p)});
+document.addEventListener('DOMContentLoaded',()=>hydrate());window.addEventListener('load',()=>hydrate());
+
+function splitGPT(text){
+ let lines=String(text||'').replace(/\r/g,'').trim().split('\n');let key='';
+ const ansRe=/^\s*(?:#{1,4}\s*)?(?:\*\*)?\s*(?:answers?|solutions?|answer key|ответы|решения|ответы и решения|жауаптар[ы]?|шешімдер[і]?)\s*(?:\*\*)?\s*:?\s*(?:\*\*)?\s*$/i;
+ const ai=lines.findIndex((l,i)=>i>0&&ansRe.test(l));if(ai>0){key=lines.slice(ai+1).join('\n').trim();lines=lines.slice(0,ai)}
+ const chat=/^\s*(?:\*\*)?(?:let me know|if you(?:'d| would)? like|would you like|do you want|хотите|если хотите|если нужно|қаласаңыз|керек болса)/i,rule=/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/;
+ while(lines.length&&(!lines.at(-1).trim()||rule.test(lines.at(-1))||chat.test(lines.at(-1))))lines.pop();
+ const hdr=/^\s*(?:#{1,4}\s*)?(?:\*\*)?\s*(?:problem|exercise|task|question|задача|задание|упражнение|вопрос|есеп|тапсырма|сұрақ)\s*(?:№\s*)?(\d+)\s*[.:)]?\s*(?:\*\*)?\s*[.:)]?\s*/i;
+ const num=/^\s*(?:#{1,4}\s*)?(?:\*\*)?(\d{1,2})[.)](?:\*\*)?\s+/;
+ const re=lines.some(l=>hdr.test(l))?hdr:num;let expect=1,cur=null;const parts=[],pre=[];
+ for(const l of lines){const m=l.match(re);if(m&&+m[1]===expect){if(cur)parts.push(cur);cur=[l.replace(re,'').replace(/^([^*]*)\*\*\s*$/,'$1')];expect++}else if(cur)cur.push(l);else pre.push(l)}
+ if(cur)parts.push(cur);
+ const ansLine=/^\s*(?:\*\*)?\s*(?:answer|ответ|жауабы?)\s*(?:\*\*)?\s*:/i;const keys=[];
+ let probs=parts.map((p,i)=>{const keep=[],a=[];for(const l of p)(ansLine.test(l)?a:keep).push(l);if(a.length)keys.push((i+1)+'. '+a.map(x=>x.replace(ansLine,'').trim()).join(' '));return keep.join('\n').replace(/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/gm,'').trim()}).filter(Boolean);
+ let preamble=pre.join('\n').trim();
+ if(!probs.length){probs=[lines.join('\n').trim()].filter(Boolean);preamble=''}
+ if(preamble.length<200&&/[:：]\s*$/.test(preamble))preamble='';
+ if(key){const kl=key.split('\n');while(kl.length&&(!kl.at(-1).trim()||rule.test(kl.at(-1))||chat.test(kl.at(-1))))kl.pop();key=kl.join('\n').trim()}
+ if(keys.length)key=[keys.join('\n'),key].filter(Boolean).join('\n\n');
+ return{probs,key,preamble}}
+
+const CFG=window.HD_CONFIG||{},FB=CFG.firebase||{},TUTOR_ID=normLogin(CFG.tutorId||'tutor');
+const configured=!!(window.firebase&&FB.apiKey&&FB.projectId&&!/PASTE|YOUR_/i.test(FB.apiKey));
+const S={db:null,assets:null,uid:null,owner:false,role:null,sid:null,meName:'',logged:false,unsubs:[],
+ tasks:[],students:{},tutor:null,news:[],subs:{},fb:{},keys:{},fresh:false,
+ view:'landing',p:{},filter:'all',ttab:null,stab:'hw',newsAll:false,D:null,E:null,R:null,Q:null,cardMode:'flip',dirty:false,thread:null,cf:null,pend:false,busy:false};
+let AUTH=null,SEC=null;
+if(configured){try{firebase.initializeApp(FB);AUTH=firebase.auth();S.db=firebase.firestore();S.assets=true;
+ AUTH.onAuthStateChanged(u=>{if(u){if(!S.logged)enter(u)}else if(S.logged)resetSession()})}catch(e){console.error(e)}}
+async function enter(u){S.uid=u.uid;
+ if(u.uid===CFG.tutorUid){S.role='t';S.owner=true}
+ else{let d=null;try{d=await S.db.doc('students/'+u.uid).get()}catch{}
+  if(!d||!d.exists){try{await AUTH.signOut()}catch{}msg(t('noAccTitle'),t('noAccText'));return}
+  S.role='s';S.owner=false;S.sid=u.uid;S.meName=String(d.data().name||'')}
+ subscribe();S.logged=true;S.filter='all';go(isT()?'thome':'shome')}
+function resetSession(){S.unsubs.splice(0).forEach(f=>{try{f()}catch{}});stopThread();Object.assign(S,{role:null,sid:null,uid:null,owner:false,logged:false,meName:'',tasks:[],students:{},subs:{},fb:{},keys:{},news:[],tutor:null,D:null,E:null,R:null,fresh:false});phCache.clear();go('landing')}
+
+function normT(id,d){return{id,subject:SUBJ.includes(d.subject)?d.subject:'math',title:String(d.title||'Untitled'),due:/^\d{4}-\d{2}-\d{2}$/.test(d.due||'')?d.due:'',dueTime:/^\d{2}:\d{2}$/.test(d.dueTime||'')?d.dueTime:'',lock:!!d.lock,
+ note:String(d.note||''),att:arr(d.att).filter(a=>okId(a?.id)),words:arr(d.words).map(String),cards:arr(d.cards).map(c=>({f:String(c?.f??''),b:String(c?.b??'')})),qs:arr(d.qs).map(String),photo:!!d.photo,
+ toAll:!!d.toAll,stus:arr(d.stus).map(String),createdAt:+d.createdAt||0}}
+
+function subscribe(){
+ const db=S.db,err=()=>{},on=f=>S.unsubs.push(f);
+ const timer=setTimeout(()=>{if(!S.fresh&&S.logged){const n=$('#net');n.textContent=t('netSlow');n.hidden=false}},10000);
+ function watchAssigned(col,receive,fail){
+ const ref=db.collection(col);
+ const queries=isT()?[ref]:[ref.where('toAll','==',true),ref.where('stus','array-contains',S.uid)];
+ const parts=new Map();
+ queries.forEach((q,i)=>on(q.onSnapshot(snap=>{
+   parts.set(i,snap);
+   const docs=new Map();
+   for(const part of parts.values())for(const item of part.docs)docs.set(item.id,item);
+   receive([...docs.values()],parts.size===queries.length&&[...parts.values()].every(x=>!x.metadata.fromCache));
+ },fail)));
+ }
+ watchAssigned('tasks',(docs,fresh)=>{S.tasks=docs.map(d=>normT(d.id,d.data()||{}));if(fresh){S.fresh=true;clearTimeout(timer);$('#net').hidden=true}live()},()=>{clearTimeout(timer);const n=$('#net');n.textContent=t('netFail');n.hidden=false});
+ on(db.doc('settings/tutor').onSnapshot(s=>{S.tutor=s.exists?s.data():null;live()},err));
+ watchAssigned('news',docs=>{S.news=docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at).slice(0,100);live()},err);
+ if(isT()){
+  const all=(col,key)=>on(db.collection(col).onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()||{}});S[key]=o;live()},err));
+  all('students','students');all('subs','subs');all('fb','fb');all('keys','keys');
+ }else{
+  on(db.doc('subs/'+S.uid).onSnapshot(s=>{S.subs={[S.uid]:s.exists?s.data():{}};live()},err));
+  on(db.doc('fb/'+S.uid).onSnapshot(s=>{S.fb={[S.uid]:s.exists?s.data():{}};live()},err));
+ }
+}
+
+/* ---------- domain ---------- */
+const isT=()=>S.role==='t';
+const task=id=>S.tasks.find(x=>x.id===id);
+const stuIds=()=>Object.keys(S.students).filter(k=>S.students[k]?.login).sort((a,b)=>stuName(a).localeCompare(stuName(b)));
+const stuName=sid=>isT()?(S.students[sid]?.name||t('student')):(sid===S.sid?S.meName:t('student'));
+const tutorName=()=>S.tutor?.name||t('tutor');
+const uidsOf=sid=>sid?[sid]:[];
+function subOf(sid,tid){let best=null;for(const u of uidsOf(sid)){const s=S.subs[u]?.tasks?.[tid];if(s&&(!best||(s.updatedAt||0)>(best.updatedAt||0)))best={...s,_uid:u}}return best}
+function fbOf(sid,tid){let best=null;for(const u of uidsOf(sid)){const f=S.fb[u]?.tasks?.[tid];if(f&&(!best||(f.at||0)>(best.at||0)))best={...f,_uid:u}}return best}
+const sName=s=>t(SUBJ.includes(s)?s:'math');
+function statusOf(sid,tid){const s=subOf(sid,tid),f=fbOf(sid,tid);
+ if(f&&f.status&&!((s?.submittedAt||0)>(f.at||0)))return f.status==='redo'?'redo':'checked';
+ if(s?.status==='submitted')return'submitted';if(s)return'draft';return'new'}
+function dueEnd(x){if(!x.due)return null;const[y,m,d]=x.due.split('-').map(Number);const[h,mi]=x.dueTime?x.dueTime.split(':').map(Number):[23,59];return new Date(y,m-1,d,h,mi,59).getTime()}
+const fmtDue=x=>fmtDay(x.due)+(x.dueTime?', '+x.dueTime:'');
+const isLate=(x,s)=>{const e=dueEnd(x);return!!(e&&s?.submittedAt&&s.submittedAt>e)};
+const pastDue=x=>{const e=dueEnd(x);return!!(e&&Date.now()>e)};
+const isLocked=(x,st)=>x.lock&&pastDue(x)&&st!=='redo';
+const assigned=(x,sid)=>x.toAll||x.stus.includes(sid);
+const newsFor=sid=>S.news.filter(n=>n.toAll!==false||arr(n.stus).includes(sid));
+const assignedIds=x=>stuIds().filter(u=>assigned(x,u));
+const lastMsg=(sid,tid)=>Math.max(0,...uidsOf(sid).map(u=>+(S.subs[u]?.msgs?.[tid])||0));
+const seenMsg=(sid,tid)=>Math.max(0,...uidsOf(sid).map(u=>+(S.fb[u]?.seen?.[tid])||0));
+function queue(){const out=[];for(const sid of stuIds())for(const x of S.tasks){const st=statusOf(sid,x.id),lm=lastMsg(sid,x.id),q=lm>seenMsg(sid,x.id);
+ if(st==='submitted'||q)out.push({sid,tid:x.id,t:x,at:st==='submitted'?(subOf(sid,x.id)?.submittedAt||0):lm,msg:q&&st!=='submitted'})}return out.sort((a,b)=>a.at-b.at)}
+const forWho=x=>x.toAll?t('allStudents'):x.stus.map(stuName).join(', ')||'—';
+const tutorUnread=tid=>{const f=S.fb[S.uid]?.tmsg?.[tid]||0;const seen=store.get('hd-seen')||{};return f>(seen[tid]||0)};
+
+/* ---------- small html ---------- */
+const chipS=s=>`<span class="chip s-${SUBJ.includes(s)?s:'math'}">${esc(sName(s))}</span>`;
+const chipSt=st=>`<span class="chip st-${st}">${esc(t('st_'+st))}</span>`;
+const chipLate=()=>`<span class="chip st-late">${esc(t('late'))}</span>`;
+function dueHtml(x,st){if(!x.due)return'';const late=pastDue(x)&&(!st||['new','draft','redo'].includes(st));
+ if(late&&x.lock&&st!=='redo')return`<span class="over">${esc(t('closed'))} · ${esc(fmtDue(x))}</span>`;
+ return`<span class="${late?'over':''}">${esc(late?t('overdue',fmtDue(x)):t('due',fmtDue(x)))}</span>`}
+const empty=(a,b)=>`<div class="empty"><b>${esc(a)}</b>${esc(b)}</div>`;
+const tabBtn=(act,key,label,cur)=>`<button class="tab" data-act="${act}" data-k="${esc(key)}" aria-pressed="${key===cur}">${esc(label)}</button>`;
+const subjTabs=allLabel=>`<div class="tabs" role="group" aria-label="${esc(t('subject'))}">${tabBtn('filter','all',allLabel,S.filter)}${SUBJ.map(s=>tabBtn('filter',s,sName(s),S.filter)).join('')}</div>`;
+function attHtml(att){const a=arr(att).filter(x=>okId(x?.id));if(!a.length)return'';return`<div class="gal">${a.map(x=>x.k==='pdf'?`<a class="pdf" href="#" data-act="openpdf" data-id="${esc(x.id)}">PDF<br>${esc(x.n||'')}</a>`:`<button class="ph" data-act="zoom" data-data-ph="${x.id}"><img data-ph="${x.id}" alt="${esc(x.n||t('taskPic'))}" loading="lazy"></button>`).join('')}</div>`}
+function photoGal(ids,label){const a=arr(ids).filter(okId);return a.length?`<div class="gal">${a.map((id,i)=>`<button class="ph" data-act="zoom" data-data-ph="${id}"><img data-ph="${id}" alt="${esc(label)} ${i+1}" loading="lazy"></button>`).join('')}</div>`:''}
+function newsItem(n,canDel){return`<div class="news"><div class="mh"><b>${esc(tutorName())}</b><span class="mut small">${esc(fmtAt(n.at))}</span>${canDel&&n.toAll===false?`<span class="chip st-draft">${esc(arr(n.stus).map(stuName).join(', '))}</span>`:''}${canDel?`<button class="link small" data-act="newsdel" data-id="${esc(n.id)}">${esc(t('del'))}</button>`:''}</div>${Rich(n.text)}</div>`}
+const pwField=(id,ac,val='')=>`<div class="pwrow"><input id="${id}" type="password" autocomplete="${ac}" value="${esc(val)}" autocapitalize="off" spellcheck="false"><button type="button" class="btn ghost sm" data-act="pwtoggle" data-for="${id}">${esc(t('showPw'))}</button></div>`;
+
+let toastT;
+function toast(msg,bad){const el=$('#toast');el.textContent=msg;el.className=bad?'err':'';el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},bad?6000:3200)}
+function errText(e){const c=e?.code;
+ if(c==='permission-denied')return t('permDenied');if(c==='unavailable')return t('eNet');
+ if(c==='invalid_argument'||c==='not_granted')return S.owner?t('eSaveT'):t('eViewOnly');
+ if(c==='quota_exceeded'||c==='quota_or_state')return t('eFull');
+ if(c==='no_assets')return t('noUpload');
+ if(c==='unsupported_type')return t('eType');
+ if(c==='too_large')return t('eBig');
+ if(c==='rate_limited'||c==='resource_exhausted')return t('eRate');
+ return t('eNet')}
+function setBusy(on){S.busy=on;document.querySelectorAll('[data-busy]').forEach(b=>{b.disabled=on||b.dataset.lockd==='1'})}
+async function writeMerge(path,data){await S.db.doc(path).set(data,{merge:true})}
+function confirm2(btn,key,label){if(S.cf===key){S.cf=null;return true}S.cf=key;const old=btn.textContent;btn.textContent=label;setTimeout(()=>{if(S.cf===key){S.cf=null;btn.textContent=old}},4000);return false}
+
+/* ---------- navigation & login ---------- */
+function go(v,p={}){
+ if(S.view==='stask'&&v!=='stask'&&S.dirty&&S.D)saveSub(false,true);
+ stopThread();S.view=v;S.p=p;S.cf=null;
+ $('#landing').hidden=v!=='landing';$('#app').hidden=v==='landing';
+ paintHead();render();window.scrollTo(0,0);
+}
+const goHome=()=>S.logged?go(isT()?'thome':'shome'):go('landing');
+function msg(title,text,spin){go('msg',{title,text,spin})}
+function startLogin(){if(S.logged){goHome();return}if(!configured){go('setup');return}go('login')}
+function logout(){if(S.view==='stask'&&S.dirty&&S.D)saveSub(false,true);try{AUTH?.signOut()}catch{}resetSession()}
+async function doLogin(){
+ const id=normLogin($('#lId').value),pw=$('#lPw').value,m=$('#lMsg');if(!id||!pw)return;
+ m.textContent=t('checking');setBusy(true);
+ try{await AUTH.signInWithEmailAndPassword(id.includes('@')?id:EMAIL(id),pw)}
+ catch(e){const c=e?.code||'';m.textContent=c.includes('too-many')?t('tooMany'):c.includes('network')?t('eNet'):t('wrongLogin');$('#lPw')?.select()}
+ finally{setBusy(false)}
+}
+
+function paintHead(){
+ const w=$('#who');
+ if(S.view==='landing'){w.innerHTML=`<button class="btn sm" data-act="login">${esc(t('login'))}</button>`;return}
+ if(!S.logged){w.innerHTML=`<button class="btn ghost sm" data-act="exit">${esc(t('cancel'))}</button>`;return}
+ const nm=isT()?tutorName():S.meName;
+ w.innerHTML=`<span class="me"><b>${esc(nm)}</b><span class="role">${esc(isT()?t('tutorAdmin'):t('student'))}</span></span><button class="btn ghost sm" data-act="logout">${esc(t('logout'))}</button>`;
+}
+const V={msg:vMsg,login:vLogin,setup:vSetup,shome:vShome,stask:vStask,thome:vThome,tedit:vTedit,ttask:vTtask,tstudent:vTstudent,review:vReview};
+const AFTER={stask:()=>{startThread(S.p.id,S.uid);paintMarks();const seen=store.get('hd-seen')||{};seen[S.p.id]=Date.now();store.set('hd-seen',seen)},review:()=>{paintScore();const u=uidsOf(S.p.sid)[0];if(u)startThread(S.p.tid,u);markSeen()},login:()=>$('#lId')?.focus()};
+function render(){const f=V[S.view];if(!f)return;if(['shome','stask'].includes(S.view)&&!S.logged)return go('landing');if(['thome','tedit','ttask','tstudent','review'].includes(S.view)&&!isT())return go('landing');$('#view').innerHTML=f();AFTER[S.view]?.();hydrate($('#view'))}
+const typing=()=>{const a=document.activeElement;return!!(a&&$('#view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
+function safeRender(){if(typing()){S.pend=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pend&&!typing()){S.pend=false;if(['shome','thome','tstudent'].includes(S.view))render()}},50));
+function live(){
+ paintHead();
+ switch(S.view){
+  case'shome':case'thome':case'tstudent':safeRender();break;
+  case'ttask':{const x=task(S.p.id);if(!x){if(S.fresh)go('thome');break}const el=$('#ttStu');if(el)el.innerHTML=ttStudents(x);else render();break}
+  case'stask':paintStask();break;
+ }
+}
+
+/* ---------- landing ---------- */
+function vLanding(){return`
+ <section class="band hero"><div class="wrap">
+  <div><h1>${esc(t('heroTitle'))}</h1><p class="lead">${esc(t('heroLead'))}</p>
+   <div class="cta"><button class="btn" data-act="login">${esc(t('login'))}</button></div>
+   <p class="mut small">${esc(t('heroNote'))}</p></div>
+  <svg viewBox="0 0 520 420" role="img" aria-label="${esc(t('heroAria'))}">
+   <circle cx="300" cy="196" r="168" fill="#E5BF89" opacity=".6"/>
+   <rect x="0" y="322" width="520" height="98" fill="#A78B71"/><rect x="0" y="322" width="520" height="7" fill="#BCA28A"/>
+   <ellipse cx="262" cy="326" rx="196" ry="15" fill="#6F5849" opacity=".35"/>
+   <path d="M66 112 L262 128 L458 112 L458 320 L262 332 L66 320Z" fill="#6F5849"/>
+   <path d="M78 104 Q170 98 258 122 L258 318 Q170 298 78 306Z" fill="#FFFBF2"/>
+   <path d="M266 122 Q354 98 446 104 L446 306 Q354 298 266 318Z" fill="#F8EEDB"/>
+   <path d="M250 120 L262 125 L274 120 L274 320 L262 326 L250 320Z" fill="#E8D5B6"/>
+   <g stroke="#EADCC4" stroke-width="1.5" fill="none"><path d="M94 150 Q170 146 244 160"/><path d="M94 190 Q170 186 244 200"/><path d="M94 230 Q170 226 244 240"/><path d="M94 270 Q170 266 244 280"/><path d="M280 160 Q354 146 432 150"/><path d="M280 290 Q354 276 432 280"/></g>
+   <g font-family="Nunito,system-ui,sans-serif" fill="#6F5849" font-style="italic" font-weight="700">
+    <text x="100" y="146" font-size="22">x<tspan font-size="13" dy="-9">2</tspan><tspan dy="9"> − 4 = 0</tspan></text>
+    <text x="100" y="186" font-size="16">(x − 2)(x + 2) = 0</text>
+    <text x="100" y="228" font-size="24" font-weight="800">x = ± 2</text>
+    <path d="M100 238 Q140 232 186 240" stroke="#E5BF89" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="292" y="148" font-size="22">F = m · a</text></g>
+   <path d="M292 272 L424 272 L424 190 Z" fill="#EADCC4" stroke="#6F5849" stroke-width="2.5" stroke-linejoin="round"/>
+   <circle cx="356" cy="216" r="14" fill="#E5BF89" stroke="#6F5849" stroke-width="2.5"/>
+   <path d="M356 230 L356 262" stroke="#6F5849" stroke-width="2.5"/><path d="M350 255 L356 266 L362 255Z" fill="#6F5849"/>
+   <path d="M318 186 Q330 176 344 186" stroke="#C0392B" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <g transform="translate(372 300) rotate(-36)"><rect x="0" y="-9" width="140" height="18" rx="2" fill="#E5BF89"/><rect x="0" y="-9" width="140" height="6" fill="#F1D6A9"/><rect x="140" y="-9" width="15" height="18" fill="#A78B71"/><rect x="155" y="-9" width="17" height="18" rx="4" fill="#C98A78"/><polygon points="0,-9 -26,0 0,9" fill="#F6EBCE"/><polygon points="-17,-3 -26,0 -17,3" fill="#3A2C23"/></g>
+   <g transform="translate(34 300) rotate(-11)"><rect width="150" height="94" rx="10" fill="#C9AE92"/></g>
+   <g transform="translate(44 302) rotate(-5)"><rect width="150" height="94" rx="10" fill="#E5BF89"/></g>
+   <g transform="translate(54 306) rotate(2)"><rect width="150" height="94" rx="10" fill="#FFFDF6" stroke="#E2CFAF" stroke-width="1.5"/>
+    <text x="75" y="50" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="25" font-weight="800" fill="#3A2C23">apple</text>
+    <text x="75" y="76" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="700" fill="#A78B71">${esc(t('flipSmall'))}</text></g>
+   <g transform="translate(394 30) rotate(7)"><rect x="4" y="6" width="112" height="90" rx="4" fill="#6F5849" opacity=".25"/><rect width="112" height="90" rx="4" fill="#F6EBCE"/><rect width="112" height="14" rx="4" fill="#E5BF89"/>
+    <g font-family="Nunito,system-ui,sans-serif" fill="#6F5849"><text x="12" y="46" font-size="16" font-weight="800">${esc(t('note1'))}</text><text x="12" y="70" font-size="15" font-style="italic" font-weight="700">${esc(t('note2'))}</text></g></g>
+  </svg>
+ </div></section>
+ <section class="band"><div class="wrap"><h2 style="font-size:clamp(24px,3vw,32px)">${esc(t('subjTitle'))}</h2><div class="subjects">
+  ${[['english','Aa','en'],['physics','F','ph'],['math','π','ma']].map(([s,ic,k])=>`<div class="card subj"><div class="ic s-${s}">${ic}</div><h3>${esc(t(s))}</h3><ul>${[1,2,3].map(i=>`<li>${esc(t(k+i))}</li>`).join('')}</ul></div>`).join('')}
+ </div></div></section>
+ <section class="band stepsband"><div class="wrap"><h2 style="font-size:clamp(24px,3vw,32px)">${esc(t('howTitle'))}</h2><div class="steps">
+  ${[1,2,3].map(i=>`<div class="step"><span class="n">${i}</span><div><h3>${esc(t('s'+i+'t'))}</h3><p class="mut">${esc(t('s'+i+'d'))}</p></div></div>`).join('')}
+ </div></div></section>
+ <footer class="band"><div class="wrap">Homework Desk · ${esc(t('footer'))}</div></footer>`}
+
+/* ---------- general views ---------- */
+function vMsg(){const p=S.p;return`<section class="band"><div class="wrap narrow"><div class="card center">${p.spin?'<div class="spin" aria-hidden="true"></div>':''}<h2>${esc(p.title)}</h2><p class="mut">${esc(p.text||'')}</p>${p.spin?'':`<button class="btn ghost" data-act="exit">${esc(t('backMain'))}</button>`}</div></div></section>`}
+function vLogin(){return`<section class="band loginwrap"><div class="wrap narrow"><form id="loginForm" class="card">
+ <h1 style="font-size:32px">${esc(t('login'))}</h1><p class="mut">${esc(t('loginHelp'))}</p>
+ <div class="field"><label class="f" for="lId">${esc(t('loginId'))} / Email</label><input id="lId" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="254"></div>
+ <div class="field"><label class="f" for="lPw">${esc(t('password'))}</label>${pwField('lPw','current-password')}</div>
+ <p class="errt" id="lMsg" role="alert"></p>
+ <div class="actions" style="margin-top:6px"><button class="btn" type="submit" data-busy>${esc(t('login'))}</button><button class="btn ghost" type="button" data-act="exit">${esc(t('cancel'))}</button></div>
+</form></div></section>`}
+function vSetup(){return`<section class="band loginwrap"><div class="wrap narrow"><div class="card"><h2>${esc(t('ncTitle'))}</h2><p class="mut" style="margin:0">${esc(t('ncText'))}</p></div></div></section>`}
+
+/* ---------- student ---------- */
+function vShome(){
+ const sid=S.sid;const rank={redo:0,new:1,draft:1,submitted:2,checked:3};
+ const all=S.tasks.filter(x=>assigned(x,sid)).map(x=>({t:x,st:statusOf(sid,x.id)}));
+ const first=(S.meName||'').split(' ')[0];let body;
+ if(S.stab==='prog')body=vProgress(all);
+ else{
+  const c={todo:all.filter(x=>x.st==='new'||x.st==='draft').length,redo:all.filter(x=>x.st==='redo').length,sent:all.filter(x=>x.st==='submitted').length,done:all.filter(x=>x.st==='checked').length};
+  const sum=[c.todo&&t('sumTodo',c.todo),c.redo&&t('sumRedo',c.redo),c.sent&&t('sumSent',c.sent),c.done&&t('sumDone',c.done)].filter(Boolean).join(' · ');
+  const list=all.filter(x=>S.filter==='all'||x.t.subject===S.filter).sort((a,b)=>rank[a.st]-rank[b.st]||(dueEnd(a.t)||9e15)-(dueEnd(b.t)||9e15)||b.t.createdAt-a.t.createdAt);
+  const news=newsFor(sid),shown=S.newsAll?news:news.slice(0,2);
+  body=`${news.length?`<section style="margin-top:8px"><h2>${esc(t('fromTutor'))}</h2>${shown.map(n=>newsItem(n,false)).join('')}${news.length>2?`<button class="link" data-act="newsmore">${esc(S.newsAll?t('showLess'):t('showAll',news.length))}</button>`:''}</section>`:''}
+  ${sum?`<p class="mut" style="margin-top:14px">${esc(sum)}</p>`:''}${subjTabs(t('all'))}
+  <div class="tlist">${list.map(({t:x,st})=>`<button class="trow" data-act="stask" data-id="${esc(x.id)}"><div><div class="tt">${esc(x.title)}</div><div class="meta">${chipS(x.subject)}${dueHtml(x,st)}</div></div><div class="chips">${tutorUnread(x.id)?`<span class="chip newmsg">${esc(t('newMsg'))}</span>`:''}${isLate(x,subOf(sid,x.id))?chipLate():''}${chipSt(st)}</div></button>`).join('')||empty(S.filter==='all'?t('noHw'):t('noHwIn',sName(S.filter)),t('noHwD'))}</div>`}
+ return`<section class="band"><div class="wrap mid"><h1>${esc(first?t('hello',first):t('helloAnon'))}</h1>
+  <div class="tabs" role="group" aria-label="${esc(t('sections'))}">${tabBtn('stab','hw',t('tabHw'),S.stab)}${tabBtn('stab','prog',t('tabProg'),S.stab)}</div>${body}</div></section>`}
+
+function vProgress(all){
+ const sid=S.sid,n=all.length,done=all.filter(x=>x.st==='submitted'||x.st==='checked').length,pct=n?Math.round(done/n*100):0;
+ const card=s=>{const L=all.filter(x=>x.t.subject===s);if(!L.length)return'';const sent=L.filter(x=>['submitted','checked'].includes(x.st)).length,chk=L.filter(x=>x.st==='checked').length;
+  const gs=L.filter(x=>x.st==='checked').map(x=>numGrade(fbOf(sid,x.t.id)?.grade)).filter(v=>v!==null);const avg=gs.length?(gs.reduce((a,b)=>a+b,0)/gs.length):null;
+  const od=L.filter(x=>pastDue(x.t)&&['new','draft','redo'].includes(x.st)).length;
+  const qz=L.map(x=>subOf(sid,x.t.id)?.quiz).filter(q=>q&&q.n);const bq=qz.length?qz.reduce((a,q)=>((q.best||0)/q.n>(a.best||0)/a.n?q:a)):null;
+  return`<div class="card">${chipS(s)}<div class="bar" aria-hidden="true"><i style="width:${Math.round(sent/L.length*100)}%"></i></div>
+   <div class="kv"><span>${esc(t('pSent'))}</span><b>${esc(t('of',sent,L.length))}</b></div><div class="kv"><span>${esc(t('pChecked'))}</span><b>${chk}</b></div>
+   ${avg!==null?`<div class="kv"><span>${esc(t('pAvg'))}</span><b>${esc(avg.toFixed(1).replace(/\.0$/,''))}</b></div>`:''}
+   ${od?`<div class="kv over"><span>${esc(t('pOverdue'))}</span><b>${od}</b></div>`:''}
+   ${bq?`<div class="kv"><span>${esc(t('cardsT'))}</span><b>${esc(t('pQuiz',bq.best||0,bq.n))}</b></div>`:''}</div>`};
+ const recent=all.filter(x=>x.st==='checked'||x.st==='redo').map(x=>({...x,f:fbOf(sid,x.t.id)})).sort((a,b)=>(b.f?.at||0)-(a.f?.at||0)).slice(0,6);
+ const todo=all.filter(x=>['new','draft','redo'].includes(x.st)).sort((a,b)=>(dueEnd(a.t)||9e15)-(dueEnd(b.t)||9e15));
+ return`<div class="card"><h2>${esc(t('progDone'))}</h2><div class="stat">${pct}%</div><div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div><p class="mut small" style="margin:0">${esc(t('of',done,n))}</p></div>
+ <div class="pgrid">${SUBJ.map(card).join('')}</div>
+ <section class="blk"><h2>${esc(t('pTodo'))}</h2>${todo.length?`<div class="tlist">${todo.map(({t:x,st})=>`<button class="trow" data-act="stask" data-id="${esc(x.id)}"><div><div class="tt">${esc(x.title)}</div><div class="meta">${chipS(x.subject)}${dueHtml(x,st)}</div></div>${chipSt(st)}</button>`).join('')}</div>`:`<p class="mut" style="margin:0">${esc(t('pAllDone'))}</p>`}</section>
+ <section class="blk"><h2>${esc(t('pRecent'))}</h2>${recent.length?`<div class="tlist">${recent.map(({t:x,st,f})=>`<button class="trow" data-act="stask" data-id="${esc(x.id)}"><div><div class="tt">${esc(x.title)}</div><div class="meta">${chipS(x.subject)}<span>${esc(fmtAt(f?.at))}</span></div>${f?.comment?`<p class="mut small pre" style="margin:6px 0 0">${esc(f.comment.length>140?f.comment.slice(0,140)+'…':f.comment)}</p>`:''}</div><div class="chips">${f?.grade?`<span class="grade" style="font-size:22px">${esc(f.grade)}</span>`:chipSt(st)}</div></button>`).join('')}</div>`:`<p class="mut" style="margin:0">${esc(t('pNone'))}</p>`}</section>`}
+
+function draftFrom(x,s){return{tid:x.id,words:x.words.map((_,i)=>String(arr(s?.words)[i]??'')),answers:x.qs.map((_,i)=>String(arr(s?.answers)[i]??'')),known:x.cards.map((_,i)=>!!arr(s?.known)[i]),photos:arr(s?.photos).filter(okId),note:String(s?.note||''),quiz:s?.quiz&&typeof s.quiz==='object'?{...s.quiz}:null}}
+function fbBox(tid){const f=fbOf(S.sid,tid),s=subOf(S.sid,tid);if(!f||!f.status)return'';const stale=(s?.submittedAt||0)>(f.at||0);
+ const ann=Object.values(f.ann&&typeof f.ann==='object'?f.ann:{}).filter(okId);
+ return`<div class="fb ${f.status==='redo'?'redo':''}"><div class="fbhead"><b>${esc(f.status==='redo'?t('fbRedo'):t('fbChecked'))}</b>${f.grade?`<span class="grade">${esc(f.grade)}</span>`:''}</div>${f.comment?`<p class="pre" style="margin:0">${esc(f.comment)}</p>`:''}
+ ${ann.length?`<p style="margin:12px 0 0;font-weight:800">${esc(t('fbPhotos'))}</p>${photoGal(ann,t('fbPhotos'))}`:''}
+ <p class="mut small" style="margin:6px 0 0">${esc(fmtAt(f.at))}${stale?' · '+esc(t('fbStale')):''}</p></div>`}
+function vStask(){
+ const x=task(S.p.id);if(!x||!assigned(x,S.sid))return`<section class="band"><div class="wrap narrow">${empty(t('gone'),t('goneD'))}<p class="center" style="margin-top:16px"><button class="btn ghost" data-act="go" data-v="shome">${esc(t('backHw'))}</button></p></div></section>`;
+ const s=subOf(S.sid,x.id);if(!S.D||S.D.tid!==x.id){S.D=draftFrom(x,s);S.Q=null;S.cardMode='flip'}
+ const D=S.D,st=statusOf(S.sid,x.id),en=x.subject==='english';
+ let h=`<section class="band"><div class="wrap mid"><button class="back" data-act="go" data-v="shome">${esc(t('allHw'))}</button>
+ <div class="phead"><div><div class="meta">${chipS(x.subject)}${dueHtml(x,st)}</div><h1>${esc(x.title)}</h1></div><span id="stStatus" class="chips">${isLate(x,s)?chipLate():''}${chipSt(st)}</span></div>
+ <div id="lockBox">${lockNote(x,st)}</div><div id="fbBox">${fbBox(x.id)}</div>`;
+ if(x.note||x.att.length)h+=`<section class="blk"><h2>${esc(t('instructions'))}</h2>${x.note?Rich(x.note):''}${attHtml(x.att)}</section>`;
+ if(x.words.length)h+=`<section class="blk"><h2>${esc(t('translateT'))}</h2><p class="mut small">${esc(t('translateD'))}</p><div class="words">${x.words.map((w,i)=>`<div class="wrow"><label class="wd" for="w${i}">${esc(w)}</label><input id="w${i}" data-f="words" data-i="${i}" value="${esc(D.words[i])}" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="mk" id="mw${i}"></span></div>`).join('')}</div></section>`;
+ if(x.cards.length)h+=`<section class="blk"><div class="phead" style="align-items:center"><h2 style="margin:0">${esc(t('cardsT'))}</h2><div class="tabs" style="margin:0" role="group" aria-label="${esc(t('cardsT'))}">${tabBtn('cmode','flip',t('modeFlip'),S.cardMode)}${tabBtn('cmode','quiz',t('modeQuiz'),S.cardMode)}</div></div><div id="cardBox">${cardBox(x)}</div></section>`;
+ if(x.qs.length)h+=`<section class="blk"><h2>${esc(en?t('tasksT'):t('problemsT'))}</h2>${x.qs.map((q,i)=>`<div class="qrow"><span class="qn">${i+1}</span><div class="qbody"><div class="qhead">${Rich(q)}<span class="mk" id="mq${i}"></span></div><label class="vh" for="q${i}">${esc(t('answerTo',i+1))}</label><textarea id="q${i}" data-f="answers" data-i="${i}" rows="${x.photo?2:3}" placeholder="${esc(x.photo?t('shortAns'):t('yourAns'))}">${esc(D.answers[i])}</textarea></div></div>`).join('')}</section>`;
+ h+=`<section class="blk"><h2>${esc(x.photo?t('photosReq'):t('photosOpt'))}</h2><p class="mut small">${esc(x.photo?t('photosReqD'):t('photosOptD'))}</p><div class="gal" id="myPhotos">${photosHtml()}</div>
+  ${S.assets?`<div class="drop"><span class="mut small" id="upMsg">${esc(t('photoTypes'))}</span><label class="btn ghost" for="phIn">${esc(t('addPhotos'))}</label><input type="file" id="phIn" class="vh" accept="image/*" multiple></div>`:`<p class="mut small">${esc(t('noUpload'))}</p>`}</section>`;
+ const lk=isLocked(x,st)?'1':'0';
+ h+=`<section class="blk"><h2>${esc(t('noteT'))} <span class="mut small">${esc(t('optional'))}</span></h2><label class="vh" for="sNote">${esc(t('noteT'))}</label><textarea id="sNote" data-f="note" rows="2" placeholder="${esc(t('notePh'))}">${esc(D.note)}</textarea>
+  <div class="actions"><button class="btn" data-act="send" data-busy data-lockd="${lk}" id="sendBtn" ${lk==='1'?'disabled':''}>${esc(st==='new'||st==='draft'?t('send'):t('sendAgain'))}</button><button class="btn ghost" data-act="save" data-busy data-lockd="${lk}" ${lk==='1'?'disabled':''}>${esc(t('saveDraft'))}</button><span class="mut small">${s?.submittedAt?esc(t('lastSent',fmtAt(s.submittedAt))):''}</span></div></section>`;
+ return h+threadHtml(false)+'</div></section>'}
+function lockNote(x,st){if(isLocked(x,st))return`<div class="notice bad">${esc(t('lockedMsg'))}</div>`;if(pastDue(x)&&['new','draft','redo'].includes(st)&&!x.lock)return`<div class="notice">${esc(t('lateWarn'))}</div>`;return''}
+function cardBox(x){const D=S.D;if(S.cardMode==='quiz')return quizHtml(x);const k=D.known.filter(Boolean).length;
+ return`<p class="mut small" id="knownCount">${esc(t('knownCount',k,x.cards.length))}</p>
+ <div class="deck" id="deck" tabindex="0" aria-label="${esc(t('cardsT'))}">${x.cards.map((c,i)=>`<div class="slide"><button class="fcard" data-act="flip" data-hint="${esc(t('tapFlip'))}" aria-label="${esc(t('cardN',i+1))}"><span class="fr">${esc(c.f)}</span><span class="bk">${esc(c.b)}</span></button><label class="known"><input type="checkbox" data-f="known" data-i="${i}" ${D.known[i]?'checked':''}> ${esc(t('iKnow'))}</label><span class="mut small">${i+1} / ${x.cards.length}</span></div>`).join('')}</div>
+ <div class="deckbtns"><button class="btn ghost sm" data-act="deck" data-d="-1">${esc(t('prev'))}</button><button class="btn ghost sm" data-act="deck" data-d="1">${esc(t('next'))}</button></div>`}
+function newQuiz(x){const o=x.cards.map((_,i)=>i).filter(i=>x.cards[i].b.trim());for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{order:o,i:0,right:0,ans:null,ok:false,done:false,val:''}}
+function quizHtml(x){if(!S.Q)S.Q=newQuiz(x);const Q=S.Q,n=Q.order.length,best=S.D.quiz?.best;if(!n)return'<p class="mut">—</p>';
+ if(Q.done)return`<div class="qcard">${esc(t('quizDone',Q.right,n))}</div>${best!=null?`<p class="center mut">${esc(t('quizBest',best,S.D.quiz.n||n))}</p>`:''}<p class="center"><button class="btn" data-act="qagain">${esc(t('tryAgain'))}</button></p>`;
+ const c=x.cards[Q.order[Q.i]];
+ return`<p class="mut small" style="margin:0">${esc(t('quizQ',Q.i+1,n))}</p><div class="qcard">${esc(c.f)}</div>
+ <form id="quizForm" class="qform"><label class="vh" for="qIn">${esc(t('quizType'))}</label><input id="qIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('quizType'))}" value="${esc(Q.val)}" ${Q.ans!==null?'readonly':''}><button class="btn" type="submit">${esc(Q.ans===null?t('check'):(Q.i+1<n?t('nextCard'):t('seeResult')))}</button></form>
+ ${Q.ans!==null?`<p class="qres ${Q.ok?'y':'n'}" role="status">${esc(Q.ok?t('right'):t('wrong',c.b))}</p>`:''}`}
+function quizStep(){const x=task(S.p.id);if(!x)return;const Q=S.Q,n=Q.order.length;
+ if(Q.ans===null){const v=$('#qIn')?.value||'';Q.val=v;Q.ans=v;Q.ok=matches(v,x.cards[Q.order[Q.i]].b);if(Q.ok)Q.right++}
+ else{Q.i++;Q.ans=null;Q.val='';if(Q.i>=n){Q.done=true;const prev=S.D.quiz;S.D.quiz={best:Math.max(prev?.best||0,Q.right),last:Q.right,n,at:Date.now()};S.dirty=true;if(!isLocked(x,statusOf(S.sid,x.id)))saveSub(false,true)}}
+ $('#cardBox').innerHTML=cardBox(x);const qi=$('#qIn');if(qi){Q.ans===null?qi.focus():$('#quizForm button').focus()}else $('#cardBox button')?.focus()}
+function photosHtml(){return S.D.photos.map((id,i)=>`<div class="phw"><button class="ph" data-act="zoom" data-data-ph="${id}"><img data-ph="${id}" alt="${esc(t('yourPhoto',i+1))}" loading="lazy"></button><button class="x" data-act="phrm" data-i="${i}" aria-label="${esc(t('removePhoto',i+1))}">×</button></div>`).join('')}
+function paintStask(){const x=task(S.p.id);if(!x)return;const st=statusOf(S.sid,x.id);
+ const a=$('#stStatus');if(a)a.innerHTML=(isLate(x,subOf(S.sid,x.id))?chipLate():'')+chipSt(st);const b=$('#fbBox');if(b)b.innerHTML=fbBox(x.id);const l=$('#lockBox');if(l)l.innerHTML=lockNote(x,st);
+ const lk=isLocked(x,st)?'1':'0';document.querySelectorAll('[data-lockd]').forEach(bt=>{bt.dataset.lockd=lk;bt.disabled=S.busy||lk==='1'});
+ const sb=$('#sendBtn');if(sb)sb.textContent=st==='new'||st==='draft'?t('send'):t('sendAgain');paintMarks()}
+function paintMarks(){const f=fbOf(S.sid,S.p.id);
+ const put=(id,v)=>{const el=$('#'+id);if(!el)return;el.textContent=v===1?'✓':v===0?'✗':'';el.className='mk '+(v===1?'y':v===0?'n':'');el.title=v===1?t('correctT'):v===0?t('wrongT'):''};
+ arr(f?.mw).forEach((v,i)=>put('mw'+i,v));arr(f?.mq).forEach((v,i)=>put('mq'+i,v))}
+async function saveSub(send,quiet){
+ const D=S.D;if(!D||S.busy)return;const x=task(D.tid);const cur=subOf(S.sid,D.tid);
+ if(x&&isLocked(x,statusOf(S.sid,D.tid))){if(!quiet)toast(t('lockedMsg'),true);return}
+ const s={words:D.words,answers:D.answers,known:D.known,photos:D.photos,note:D.note,updatedAt:Date.now(),status:send?'submitted':(cur?.status==='submitted'?'submitted':'draft')};
+ if(D.quiz)s.quiz=D.quiz;if(send)s.submittedAt=Date.now();
+ setBusy(true);
+ try{await writeMerge('subs/'+S.uid,{tasks:{[D.tid]:s}});S.dirty=false;if(!quiet)toast(send?t('sentOk'):t('draftOk'))}
+ catch(e){toast(errText(e),true)}finally{setBusy(false)}}
+
+/* ---------- private messages per student and task ---------- */
+let thUnsub=null,thTimer=null;
+function threadHtml(tutorSide,sname){return`<section class="blk"><h2>${esc(tutorSide?t('thTitleT',sname):t('thTitle'))}</h2><p class="mut small">${esc(tutorSide?t('thDT'):t('thD'))}</p><div id="thList"><p class="mut">${esc(t('thLoading'))}</p></div>
+ <form id="thForm" class="thform"><label class="vh" for="thText">${esc(t('thWrite'))}</label><textarea id="thText" rows="2" maxlength="2000" placeholder="${esc(tutorSide?t('thPhT'):t('thPhS'))}"></textarea><button class="btn" type="submit">${esc(t('post'))}</button></form></section>`}
+function startThread(tid,uid){stopThread();if(!S.db||!uid)return;S.thUid=uid;S.thTid=tid;
+ thTimer=setTimeout(()=>{if(!S.thread){const el=$('#thList');if(el)el.innerHTML=`<p class="mut">${esc(t('thFail'))}</p>`}},10000);
+ thUnsub=S.db.collection('chat/'+uid+'/msgs').where('tid','==',tid).limit(300).onSnapshot(s=>{clearTimeout(thTimer);S.thread=s.docs.map(d=>({id:d.id,...(d.data()||{})})).sort((a,b)=>(a.at||0)-(b.at||0));paintThread()},()=>{clearTimeout(thTimer);const el=$('#thList');if(el)el.innerHTML=`<p class="mut">${esc(t('thFail'))}</p>`})}
+function stopThread(){thUnsub?.();thUnsub=null;clearTimeout(thTimer);S.thread=null;S.thUid=null}
+function paintThread(){const el=$('#thList');if(!el)return;const L=S.thread||[];
+ el.innerHTML=L.length?L.map(m=>{const fromT=m.by==='t';const nm=fromT?tutorName():(isT()?stuName(S.p.sid):S.meName);const mine=fromT===isT();
+  return`<div class="msg ${fromT?'tmsg':''}"><div class="mh"><b>${esc(nm)}</b>${fromT?`<span class="chip st-draft">${esc(t('tutor'))}</span>`:''}<span class="mut small">${esc(fmtAt(m.at))}</span>${mine||isT()?`<button class="link small" data-act="thdel" data-id="${esc(m.id)}">${esc(t('del'))}</button>`:''}</div>${Rich(m.text)}</div>`}).join(''):`<p class="mut">${esc(t('thNone'))}</p>`;
+ hydrate(el)}
+async function markSeen(){const{tid,sid}=S.p;const lm=lastMsg(sid,tid);if(!lm||lm<=seenMsg(sid,tid))return;const u=uidsOf(sid)[0];if(!u)return;try{await writeMerge('fb/'+u,{seen:{[tid]:lm}})}catch{}}
+
+/* ---------- tutor ---------- */
+function vThome(){
+ const ids=stuIds(),q=queue(),tab=S.ttab||(q.length?'check':'tasks');let body='';
+ if(tab==='check')body=q.length?`<div class="tlist">${q.map(x=>`<button class="trow" data-act="review" data-tid="${esc(x.tid)}" data-sid="${esc(x.sid)}"><div><div class="tt">${esc(stuName(x.sid))}${x.msg?` <span class="mut small">${esc(t('asked'))}</span>`:''}</div><div class="meta">${chipS(x.t.subject)}<span>${esc(x.t.title)}</span><span>${esc(x.msg?fmtAt(x.at):t('sentAt',fmtAt(x.at)))}</span>${!x.msg&&isLate(x.t,subOf(x.sid,x.tid))?chipLate():''}${x.msg?`<span class="chip newmsg">${esc(t('newMsg'))}</span>`:''}</div></div><span class="go">${esc(x.msg?t('replyBtn'):t('checkBtn'))}</span></button>`).join('')}</div>`:empty(t('nothingCheck'),t('nothingCheckD'));
+ if(tab==='tasks'){const list=S.tasks.filter(x=>S.filter==='all'||x.subject===S.filter).sort((a,b)=>b.createdAt-a.createdAt);
+  body=subjTabs(t('allSubj'))+(list.length?`<div class="tlist">${list.map(x=>{const as=assignedIds(x);let sent=0,done=0;as.forEach(u=>{const st=statusOf(u,x.id);if(st!=='new'&&st!=='draft')sent++;if(st==='checked')done++});
+   return`<button class="trow" data-act="ttask" data-id="${esc(x.id)}"><div><div class="tt">${esc(x.title)}</div><div class="meta">${chipS(x.subject)}${x.due?`<span>${esc(t('due',fmtDue(x)))}</span>`:''}<span>${esc(t('forWho',forWho(x)))}</span><span>${esc(t('sentOfChecked',sent,as.length,done))}</span></div></div><span class="go">${esc(t('openBtn'))}</span></button>`}).join('')}</div>`:empty(t('noTasks'),t('noTasksD')))}
+ if(tab==='news')body=`<form id="newsForm" class="blk" style="margin-top:0"><h2>${esc(t('newsNew'))}</h2><label class="vh" for="nText">${esc(t('newsNew'))}</label><textarea id="nText" rows="3" maxlength="2000" placeholder="${esc(t('newsPh'))}"></textarea>
+   <div class="row" style="margin-top:10px;align-items:flex-end"><div style="flex:0 1 260px"><label class="f" for="nTo">${esc(t('newsTo'))}</label><select id="nTo"><option value="">${esc(t('allStudents'))}</option>${ids.map(u=>`<option value="${esc(u)}">${esc(stuName(u))}</option>`).join('')}</select></div><button class="btn" type="submit">${esc(t('newsPost'))}</button></div></form>
+   <div style="margin-top:16px">${S.news.length?S.news.map(n=>newsItem(n,true)).join(''):`<p class="mut">${esc(t('newsNone'))}</p>`}</div>`;
+ if(tab==='students')body=(ids.length?`<div class="tlist">${ids.map(u=>{const s=S.students[u];const mine=S.tasks.filter(x=>assigned(x,u));let sent=0,done=0;mine.forEach(x=>{const st=statusOf(u,x.id);if(st!=='new'&&st!=='draft')sent++;if(st==='checked')done++});
+   return`<button class="trow" data-act="tstudent" data-sid="${esc(u)}"><div><div class="tt">${esc(s.name)}</div><div class="meta"><span>ID: <b>${esc(s.login)}</b></span><span>${esc(t('of',sent,mine.length))} ${esc(t('pSent').toLowerCase())}</span><span>${esc(t('pChecked'))}: ${done}</span></div></div><span class="go">${esc(t('openBtn'))}</span></button>`}).join('')}</div>`:empty(t('noStudents'),t('noStudentsD')))
+  +`<form id="stuForm" class="blk"><h2>${esc(t('addStuT'))}</h2><p class="mut small">${esc(t('addStuD'))}</p>
+   <div class="grid2"><div><label class="f" for="nsName">${esc(t('fullName'))}</label><input id="nsName" maxlength="80" required></div><div><label class="f" for="nsId">${esc(t('loginId'))}</label><input id="nsId" maxlength="30" autocapitalize="off" spellcheck="false" required></div>
+   <div><label class="f" for="nsPw">${esc(t('password'))}</label><div class="pwrow"><input id="nsPw" maxlength="60" autocapitalize="off" spellcheck="false" required autocomplete="off"><button type="button" class="btn ghost sm" data-act="genpw" data-for="nsPw">${esc(t('genPw'))}</button></div></div></div>
+   <p class="errt" id="nsMsg" role="alert"></p><button class="btn" type="submit" data-busy>${esc(t('createStu'))}</button></form>
+   <form id="tAccForm" class="blk"><h2>${esc(t('tutorAcc'))}</h2><p class="mut small">${esc(t('tutorAccD',AUTH.currentUser.email))}</p>
+   <div class="grid2"><div><label class="f" for="taName">${esc(t('tutorName'))}</label><input id="taName" maxlength="60" value="${esc(S.tutor?.name||'')}"></div>
+   <div><label class="f" for="taPw">${esc(t('newPwOpt'))}</label>${pwField('taPw','new-password')}</div></div><p class="errt" id="taMsg" role="alert"></p><button class="btn ghost" type="submit" data-busy>${esc(t('save'))}</button></form>`;
+ return`<section class="band"><div class="wrap mid">
+  <div class="phead"><div><h1>${esc(t('myStudents'))}</h1><p class="mut" style="margin:0">${esc(t('tSummary',ids.length,S.tasks.length,q.length))}</p></div><button class="btn" data-act="new">${esc(t('newTask'))}</button></div>
+  <div class="tabs" role="group" aria-label="${esc(t('sections'))}">${tabBtn('ttab','check',t('tabCheck')+(q.length?' ('+q.length+')':''),tab)}${tabBtn('ttab','tasks',t('tabTasks'),tab)}${tabBtn('ttab','students',t('tabStudents'),tab)}${tabBtn('ttab','news',t('tabNews'),tab)}</div>
+  ${S.tutor?.name?'':`<form id="nameForm" class="blk" style="margin-bottom:8px"><label class="f" for="tName">${esc(t('yourNameQ'))}</label><div class="thform" style="margin-top:0"><input id="tName" maxlength="60" placeholder="${esc(t('namePh'))}"><button class="btn" type="submit">${esc(t('save'))}</button></div></form>`}
+  ${body}</div></section>`}
+
+function ttStudents(x){const ids=assignedIds(x);if(!ids.length)return`<p class="mut" style="margin:0">${esc(t('noAssigned'))}</p>`;
+ return`<div class="scroll"><table class="tbl stack"><thead><tr><th>${esc(t('thStudent'))}</th><th>${esc(t('thStatus'))}</th><th>${esc(t('thSent'))}</th><th></th></tr></thead><tbody>${ids.map(u=>{const st=statusOf(u,x.id),s=subOf(u,x.id),q=lastMsg(u,x.id)>seenMsg(u,x.id);
+  return`<tr><td data-l="${esc(t('thStudent'))}"><b>${esc(stuName(u))}</b></td><td data-l="${esc(t('thStatus'))}"><span class="chips" style="justify-content:flex-start">${chipSt(st)}${isLate(x,s)?chipLate():''}${q?`<span class="chip newmsg">${esc(t('newMsg'))}</span>`:''}</span></td><td data-l="${esc(t('thSent'))}">${esc(fmtAt(s?.submittedAt))}</td><td><button class="btn sm ${st==='submitted'||q?'':'ghost'}" data-act="review" data-tid="${esc(x.id)}" data-sid="${esc(u)}">${esc(st==='submitted'?t('checkBtn'):t('openBtn'))}</button></td></tr>`}).join('')}</tbody></table></div>`}
+function taskContent(x){const key=S.keys[x.id]||{};let h='';
+ if(x.note||x.att.length)h+=`<section class="blk"><h2>${esc(t('instructions'))}</h2>${x.note?Rich(x.note):''}${attHtml(x.att)}</section>`;
+ if(x.words.length)h+=`<section class="blk"><h2>${esc(t('wordsT'))}</h2><div class="scroll"><table class="tbl"><thead><tr><th>${esc(t('thWord'))}</th><th>${esc(t('thYourTr'))}</th></tr></thead><tbody>${x.words.map((w,i)=>`<tr><td><b>${esc(w)}</b></td><td class="mut">${esc(arr(key.tr)[i]||'')}</td></tr>`).join('')}</tbody></table></div></section>`;
+ if(x.cards.length)h+=`<section class="blk"><h2>${esc(t('cardsT'))}</h2><div class="scroll"><table class="tbl"><thead><tr><th>${esc(t('thFront'))}</th><th>${esc(t('thBack'))}</th></tr></thead><tbody>${x.cards.map(c=>`<tr><td><b>${esc(c.f)}</b></td><td>${esc(c.b)}</td></tr>`).join('')}</tbody></table></div></section>`;
+ if(x.qs.length)h+=`<section class="blk"><h2>${esc(x.subject==='english'?t('tasksT'):t('problemsT'))}</h2>${x.qs.map((q,i)=>`<div class="qrow"><span class="qn">${i+1}</span>${Rich(q)}</div>`).join('')}</section>`;
+ if(key.ans)h+=`<section class="blk"><h2>${esc(t('keyT'))}</h2>${Rich(key.ans)}</section>`;
+ return h}
+function vTtask(){const x=task(S.p.id);if(!x)return`<section class="band"><div class="wrap mid"><div class="spin"></div></div></section>`;
+ return`<section class="band"><div class="wrap mid"><button class="back" data-act="go" data-v="thome">${esc(t('backHome'))}</button>
+ <div class="phead"><div><div class="meta">${chipS(x.subject)}${x.due?`<span>${esc(t('due',fmtDue(x)))}</span>`:''}${x.lock?`<span>${esc(t('closesAt'))}</span>`:''}${x.photo?`<span>${esc(t('photoRequired'))}</span>`:''}<span>${esc(t('forWho',forWho(x)))}</span></div><h1>${esc(x.title)}</h1></div>
+ <div class="row" style="margin:0"><button class="btn ghost" data-act="dup" data-id="${esc(x.id)}">${esc(t('duplicate'))}</button><button class="btn ghost" data-act="edit" data-id="${esc(x.id)}">${esc(t('editTask'))}</button></div></div>
+ <section class="blk"><h2>${esc(t('studentsT'))}</h2><div id="ttStu">${ttStudents(x)}</div></section>${taskContent(x)}</div></section>`}
+
+function vTstudent(){const u=S.p.sid,s=S.students[u];if(!s)return`<section class="band"><div class="wrap narrow">${empty(t('notFound'),'')}</div></section>`;
+ return`<section class="band"><div class="wrap mid"><button class="back" data-act="go" data-v="thome">${esc(t('backHome'))}</button>
+ <div class="phead"><div><h1>${esc(s.name)}</h1><p class="mut" style="margin:0">ID: <b>${esc(s.login)}</b></p></div><button class="btn" data-act="newfor" data-sid="${esc(u)}">${esc(t('newTaskFor'))}</button></div>
+ <form id="stuEdit" class="blk" data-sid="${esc(u)}"><h2>${esc(t('studentLogin'))}</h2>
+  <div class="grid2"><div><label class="f" for="esName">${esc(t('fullName'))}</label><input id="esName" maxlength="80" value="${esc(s.name)}" required></div><div><label class="f" for="esId">${esc(t('loginId'))}</label><input id="esId" value="${esc(s.login)}" disabled title="${esc(t('idFixed'))}"></div>
+ </div>
+  <p class="errt" id="esMsg" role="alert"></p><div class="actions" style="margin-top:0"><button class="btn ghost" type="submit" data-busy>${esc(t('save'))}</button><button class="btn red" type="button" data-act="rmstu" data-sid="${esc(u)}">${esc(t('deleteStu'))}</button></div></form>
+ <div class="tlist" style="margin-top:16px">${S.tasks.filter(x=>assigned(x,u)).sort((a,b)=>b.createdAt-a.createdAt).map(x=>{const st=statusOf(u,x.id);
+  return`<button class="trow" data-act="review" data-tid="${esc(x.id)}" data-sid="${esc(u)}"><div><div class="tt">${esc(x.title)}</div><div class="meta">${chipS(x.subject)}${dueHtml(x,st)}</div></div><div class="chips">${isLate(x,subOf(u,x.id))?chipLate():''}${chipSt(st)}</div></button>`}).join('')||empty(t('noTasks'),'')}</div>
+ </div></section>`}
+
+/* editor */
+const newE=(sid)=>({id:null,subject:'english',title:'',due:'',dueTime:'',lock:false,note:'',att:[],words:[''],tr:[''],cards:[{f:'',b:''}],qs:[],ans:'',photo:false,toAll:false,stus:sid?[sid]:[]});
+function eFromTask(x,copy){const k=S.keys[x.id]||{};return{id:copy?null:x.id,subject:x.subject,title:copy?t('copyOf',x.title):x.title,due:copy?'':x.due,dueTime:copy?'':x.dueTime,lock:x.lock,note:x.note,att:x.att.map(a=>copy?{...a,duplicate:true}:a),words:x.words.slice(),tr:x.words.map((_,i)=>String(arr(k.tr)[i]??'')),cards:x.cards.map(c=>({...c})),qs:x.qs.slice(),ans:String(k.ans||''),photo:x.photo,toAll:copy?false:x.toAll,stus:copy?[]:x.stus.slice(),createdAt:copy?0:x.createdAt,copy:!!copy}}
+function vTedit(){
+ if(!S.E){const x=S.p.id&&task(S.p.id);S.E=x?eFromTask(x,false):newE(S.p.sid)}
+ const E=S.E;
+ return`<section class="band"><div class="wrap mid">
+ <button class="back" data-act="go" data-v="${E.id?'ttask':'thome'}" data-id="${esc(E.id||'')}">${esc(t('back'))}</button>
+ <h1>${esc(E.id?t('editT'):t('newT'))}</h1>${E.copy?`<div class="notice">${esc(t('dupNote'))}</div>`:''}
+ <section class="blk"><fieldset style="margin:0"><legend class="f" style="font-size:18px;margin-bottom:8px">${esc(t('whoLbl'))}</legend><div id="whoBox">${whoBox()}</div></fieldset></section>
+ <div class="blk">
+  <fieldset><legend class="f">${esc(t('subject'))}</legend><div class="seg">${SUBJ.map(s=>`<label><input type="radio" name="subj" value="${s}" data-e="subject" ${E.subject===s?'checked':''}><span>${esc(sName(s))}</span></label>`).join('')}</div></fieldset>
+  <div class="field"><label class="f" for="e-title">${esc(t('title'))}</label><input id="e-title" data-e="title" value="${esc(E.title)}" maxlength="120" placeholder="${esc(t('titlePh'))}"></div>
+  <div class="duerow field"><div><label class="f" for="e-due">${esc(t('dueLbl'))} <span class="mut">${esc(t('optional'))}</span></label><input id="e-due" type="date" data-e="due" value="${esc(E.due)}"></div><div><label class="f" for="e-time">${esc(t('timeLbl'))} <span class="mut">${esc(t('optional'))}</span></label><input id="e-time" type="time" data-e="dueTime" value="${esc(E.dueTime)}"></div></div>
+  <fieldset><legend class="f">${esc(t('afterDue'))}</legend><label class="check"><input type="radio" name="lock" value="0" data-e="lock" ${E.lock?'':'checked'}> ${esc(t('lateAccept'))}</label><label class="check"><input type="radio" name="lock" value="1" data-e="lock" ${E.lock?'checked':''}> ${esc(t('lateLock'))}</label></fieldset>
+  <div class="field"><label class="f" for="e-note">${esc(t('noteLbl'))}</label><textarea id="e-note" data-e="note" rows="3" placeholder="${esc(t('notePhT'))}">${esc(E.note)}</textarea><div class="prev" id="pv-note" ${E.note.trim()?'':'hidden'}><span class="lbl">${esc(t('previewL'))}</span><div data-rich="${esc(E.note)}"></div></div></div>
+  <div class="field" style="margin:0"><span class="f">${esc(t('attLbl'))} <span class="mut">${esc(t('optional'))}</span></span><div id="attList" class="gal">${attEdit()}</div>
+   <div class="row"><label class="btn ghost sm" for="attIn">${esc(t('addFiles'))}</label><input type="file" id="attIn" class="vh" accept="image/*,application/pdf" multiple><span id="attMsg" class="mut small" style="align-self:center"></span></div></div>
+ </div>
+ <div id="eSecs">${eSecs()}</div>
+ <div class="actions"><button class="btn" data-act="esave" data-busy>${esc(E.id?t('saveChanges'):t('postTask'))}</button>${E.id?`<button class="btn red" data-act="edel" data-busy>${esc(t('deleteTask'))}</button>`:''}</div>
+ ${E.id?`<p class="mut small" style="margin-top:10px">${esc(t('orderWarn'))}</p>`:''}
+ </div></section>`}
+function whoBox(){const E=S.E,ids=stuIds();if(!ids.length)return`<p class="mut" style="margin:0">${esc(t('noStuYet'))}</p>`;
+ return`<div class="picks" style="margin:0 0 6px">${ids.map(u=>`<label class="check"><input type="checkbox" data-e="stu" value="${esc(u)}" ${E.toAll||E.stus.includes(u)?'checked':''} ${E.toAll?'disabled':''}> ${esc(stuName(u))}</label>`).join('')}</div>
+ <label class="check mut"><input type="checkbox" data-e="toAll" ${E.toAll?'checked':''}> ${esc(t('whoAllNew'))}</label>`}
+function attEdit(){return S.E.att.map((a,i)=>`<div class="phw">${a.k==='pdf'?`<a class="pdf" href="#" data-act="openpdf" data-id="${esc(a.id)}">PDF<br>${esc(a.n||'')}</a>`:`<button class="ph" data-act="zoom" data-data-ph="${a.id}"><img data-ph="${a.id}" alt="${esc(a.n||t('taskPic'))}"></button>`}<button class="x" data-act="attrm" data-i="${i}" aria-label="${esc(t('removeFile'))}">×</button></div>`).join('')}
+function eSecs(){const E=S.E,en=E.subject==='english';let h='';
+ const sec=(k,title,help,add,extra='')=>`<section class="blk"><h2>${esc(title)}</h2><p class="mut small">${esc(help)}</p>${extra}<div id="sec-${k}">${eRows(k)}</div><div class="row"><button class="btn ghost sm" data-act="eadd" data-k="${k}">${esc(add)}</button>${k!=='qs'?`<details class="paste"><summary>${esc(t('pasteList'))}</summary><label class="f small" for="paste-${k}">${esc(k==='words'?t('pasteHelpW'):t('pasteHelpC'))}</label><textarea id="paste-${k}" rows="4"></textarea><button class="btn sm" data-act="epaste" data-k="${k}">${esc(t('pasteAdd'))}</button></details>`:''}</div></section>`;
+ if(en){h+=sec('words',t('wordsT'),t('secWordsD'),t('addWord'));h+=sec('cards',t('secCardsT'),t('secCardsD'),t('addCard'))}
+ const gpt=`<details class="gpt" ${en?'':'open'}><summary>${esc(t('gptT'))}</summary><p class="mut small">${esc(t('gptD'))}</p><label class="vh" for="gptIn">${esc(t('gptT'))}</label><textarea id="gptIn" rows="6" placeholder="${esc(t('gptPh'))}"></textarea><div class="row"><button class="btn sm" data-act="gpt">${esc(t('gptBtn'))}</button><span class="mut small" style="align-self:center">${esc(t('mathTip'))}</span></div></details>`;
+ h+=sec('qs',en?t('secTasksT'):t('problemsT'),en?t('secTasksD'):t('secProbD'),en?t('addTask'):t('addProb'),gpt);
+ h+=`<section class="blk"><label class="f" for="e-ans">${esc(t('keyLbl'))}</label><textarea id="e-ans" data-e="ans" rows="3" placeholder="${esc(t('keyPh'))}">${esc(E.ans)}</textarea><div class="prev" id="pv-ans" ${E.ans.trim()?'':'hidden'}><div data-rich="${esc(E.ans)}"></div></div></section>`;
+ h+=`<section class="blk"><label class="check"><input type="checkbox" data-e="photo" ${E.photo?'checked':''}> ${esc(t('photoMust'))}</label></section>`;return h}
+function eRows(k){const E=S.E;
+ if(k==='words')return E.words.map((w,i)=>`<div class="erow two"><input data-e="w" data-i="${i}" value="${esc(w)}" placeholder="${esc(t('wordPh'))}" aria-label="${esc(t('thWord'))} ${i+1}"><input data-e="tr" data-i="${i}" value="${esc(E.tr[i]||'')}" placeholder="${esc(t('trPh'))}" aria-label="${esc(t('thYourTr'))} ${i+1}"><button class="x" data-act="erm" data-k="words" data-i="${i}" aria-label="${esc(t('remove'))} ${i+1}">×</button></div>`).join('');
+ if(k==='cards')return E.cards.map((c,i)=>`<div class="erow two"><input data-e="cf" data-i="${i}" value="${esc(c.f)}" placeholder="${esc(t('frontPh'))}" aria-label="${esc(t('thFront'))} ${i+1}"><input data-e="cb" data-i="${i}" value="${esc(c.b)}" placeholder="${esc(t('backPh'))}" aria-label="${esc(t('thBack'))} ${i+1}"><button class="x" data-act="erm" data-k="cards" data-i="${i}" aria-label="${esc(t('remove'))} ${i+1}">×</button></div>`).join('');
+ return E.qs.map((q,i)=>{const lbl=E.subject==='english'?t('taskN',i+1):t('probN',i+1);return`<div class="erow one"><div><textarea data-e="q" data-i="${i}" rows="${Math.min(8,Math.max(2,q.split('\n').length+1))}" placeholder="${esc(lbl)}" aria-label="${esc(lbl)}">${esc(q)}</textarea><div class="prev" id="pv-q${i}" ${q.trim()?'':'hidden'}><span class="lbl">${esc(lbl)} · ${esc(t('previewL'))}</span><div data-rich="${esc(q)}"></div></div></div><button class="x" data-act="erm" data-k="qs" data-i="${i}" aria-label="${esc(t('remove'))} ${i+1}">×</button></div>`}).join('')}
+const pvT={};
+function preview(id,src){clearTimeout(pvT[id]);pvT[id]=setTimeout(()=>{const box=$('#'+id);if(!box)return;box.hidden=!src.trim();const d=box.querySelector('[data-rich]');d.dataset.rich=src;hydrate(box)},350)}
+function paintQs(){$('#sec-qs').innerHTML=eRows('qs');hydrate($('#sec-qs'))}
+async function saveTask(){
+ const E=S.E,en=E.subject==='english';
+ if(!E.title.trim()){toast(t('needTitle'),true);$('#e-title')?.focus();return}
+ if(!E.toAll&&!E.stus.length){toast(t('needWho'),true);return}
+ const words=[],tr=[];if(en)E.words.forEach((w,i)=>{if(w.trim()){words.push(w.trim());tr.push((E.tr[i]||'').trim())}});
+ const cards=en?E.cards.filter(c=>c.f.trim()||c.b.trim()).map(c=>({f:c.f.trim(),b:c.b.trim()})):[];
+ const qs=E.qs.map(q=>q.trim()).filter(Boolean);
+ if(!words.length&&!cards.length&&!qs.length&&!E.note.trim()&&!E.att.length){toast(t('needContent'),true);return}
+ const id=E.id||S.db.collection('tasks').doc().id;
+ const doc={subject:E.subject,title:E.title.trim(),due:E.due||'',dueTime:E.due?(E.dueTime||''):'',lock:!!E.lock&&!!E.due,note:E.note.trim(),att:E.att,words,cards,qs,photo:!!E.photo,toAll:!!E.toAll,stus:E.toAll?[]:E.stus,createdAt:E.createdAt||Date.now(),updatedAt:Date.now()};
+ const key={tr,ans:E.ans.trim()};
+ setBusy(true);
+ try{
+ const batch=S.db.batch();
+ doc.att=[];
+ for(const a of E.att){
+   const {duplicate,...item}=a;
+   if(duplicate){const data=await photoSrc(item.id);if(!data)throw Error('Attachment unavailable');item.id=await savePhoto(data,S.uid)}
+   batch.update(S.db.doc('photos/'+item.id),{taskId:id});
+   doc.att.push(item);
+ }
+ doc.attIds=doc.att.map(a=>a.id);
+ batch.set(S.db.doc('tasks/'+id),doc);batch.set(S.db.doc('keys/'+id),key);await batch.commit();S.tasks=[...S.tasks.filter(z=>z.id!==id),normT(id,doc)];S.keys={...S.keys,[id]:key};toast(E.id?t('taskUpd'):t('taskPosted'));S.E=null;go('ttask',{id})}
+ catch(e){toast(errText(e),true)}finally{setBusy(false)}}
+
+/* review */
+function vReview(){
+ const{tid,sid}=S.p,x=task(tid),s=subOf(sid,tid),f=fbOf(sid,tid),key=S.keys[tid]||{},tr=arr(key.tr);
+ const back=`<button class="back" data-act="go" data-v="ttask" data-id="${esc(tid)}">← ${esc(x?x.title:'')}</button>`;
+ if(!x)return`<section class="band"><div class="wrap mid">${back}</div></section>`;
+ const hasUid=uidsOf(sid).length>0,thread=hasUid?threadHtml(true,stuName(sid)):`<section class="blk"><p class="mut" style="margin:0">${esc(t('thNoUid'))}</p></section>`;
+ const head=`<div class="phead"><div><div class="meta">${chipS(x.subject)}<span>${esc(x.title)}</span></div><h1>${esc(stuName(sid))}</h1><p class="mut" style="margin:0">${esc(s?(s.submittedAt?t('sentLbl',fmtAt(s.submittedAt)):t('draftOnly')):t('notStarted'))}</p></div><div class="chips">${isLate(x,s)?chipLate():''}${chipSt(statusOf(sid,tid))}</div></div>`;
+ if(!s)return`<section class="band"><div class="wrap mid">${back}${head}${thread}${taskContent(x)}</div></section>`;
+ const sw=arr(s.words),sa=arr(s.answers),kn=arr(s.known);
+ if(!S.R||S.R.k!==tid+'|'+sid)S.R={k:tid+'|'+sid,uid:s._uid,mw:x.words.map((_,i)=>arr(f?.mw)[i]??(tr[i]&&sw[i]&&matches(sw[i],tr[i])?1:null)),mq:x.qs.map((_,i)=>arr(f?.mq)[i]??null),grade:String(f?.grade||''),comment:String(f?.comment||''),ann:{...(f?.ann&&typeof f.ann==='object'&&f._uid===s._uid?f.ann:{})}};
+ const R=S.R;
+ let h=`<section class="band"><div class="wrap mid">${back}${head}`;
+ if(x.words.length)h+=`<section class="blk"><h2>${esc(t('translationsT'))}</h2><p class="mut small">${esc(t('autoTick'))}</p><div class="scroll"><table class="tbl stack"><thead><tr><th>${esc(t('thWord'))}</th><th>${esc(t('thAnswer'))}</th><th>${esc(t('thYourTr'))}</th><th>${esc(t('thMark'))}</th></tr></thead><tbody>${x.words.map((w,i)=>`<tr><td data-l="${esc(t('thWord'))}"><b>${esc(w)}</b></td><td data-l="${esc(t('thAnswer'))}">${esc(sw[i])||`<span class="mut">${esc(t('noAnswer'))}</span>`}</td><td data-l="${esc(t('thYourTr'))}" class="mut">${esc(tr[i]||'')}</td><td data-l="${esc(t('thMark'))}">${markBtns('mw',i)}</td></tr>`).join('')}</tbody></table></div></section>`;
+ if(x.cards.length)h+=`<section class="blk"><h2>${esc(t('cardsT'))}</h2><p style="margin:0">${esc(t('cardsKnown',kn.filter(Boolean).length,x.cards.length))}</p>${s.quiz?.n?`<p style="margin:6px 0 0"><b>${esc(t('quizScore',s.quiz.best||0,s.quiz.n))}</b></p>`:''}</section>`;
+ if(x.qs.length)h+=`<section class="blk"><h2>${esc(x.subject==='english'?t('tasksT'):t('problemsT'))}</h2>${x.qs.map((q,i)=>`<div class="qrow"><span class="qn">${i+1}</span><div class="qbody"><div class="qhead">${Rich(q)}${markBtns('mq',i)}</div><div class="ans pre">${esc(sa[i])||`<span class="mut">${esc(t('noTyped'))}</span>`}</div></div></div>`).join('')}</section>`;
+ if(key.ans)h+=`<section class="blk"><h2>${esc(t('keyT'))}</h2>${Rich(key.ans)}</section>`;
+ h+=`<section class="blk"><h2>${esc(t('photosT'))}</h2><div id="rvPhotos">${rvPhotos(s)}</div></section>`;
+ if(s.note)h+=`<section class="blk"><h2>${esc(t('stuNote'))}</h2><p class="pre" style="margin:0">${esc(s.note)}</p></section>`;
+ h+=`<section class="blk"><h2>${esc(t('yourFb'))}</h2><p class="score" id="rScore"></p>
+  <div class="field"><label class="f" for="rGrade">${esc(t('gradeLbl'))} <span class="mut">${esc(t('optional'))}</span></label><input id="rGrade" data-r="grade" value="${esc(R.grade)}" maxlength="20" placeholder="${esc(t('gradePh'))}" style="max-width:240px"></div>
+  <div class="field"><label class="f" for="rCom">${esc(t('commentLbl'))}</label><textarea id="rCom" data-r="comment" rows="4" placeholder="${esc(t('commentPh'))}">${esc(R.comment)}</textarea></div>
+  <div class="actions" style="margin-top:0"><button class="btn" data-act="fbsave" data-s="checked" data-busy>${esc(t('markChecked'))}</button><button class="btn red" data-act="fbsave" data-s="redo" data-busy>${esc(t('askRedo'))}</button></div>
+  ${f?.at&&f.status?`<p class="mut small" style="margin:10px 0 0">${esc(t('lastSaved',fmtAt(f.at),f.status==='redo'?t('st_redo'):t('st_checked')))}</p>`:''}</section>`;
+ return h+thread+'</div></section>'}
+function rvPhotos(s){const ids=arr(s.photos).filter(okId);if(!ids.length)return`<p class="mut" style="margin:0">${esc(t('noPhotos'))}</p>`;const R=S.R;
+ return`${S.assets?`<p class="mut small">${esc(t('drawHint'))}</p>`:''}<div class="gal">${ids.map((id,i)=>{const a=okId(R.ann[id])?R.ann[id]:null,shown=a||id;
+  return`<div class="phw"><button class="ph" data-act="zoom" data-data-ph="${shown}"><img data-ph="${shown}" alt="${esc(t('studentPhoto'))} ${i+1}" loading="lazy"></button>${a?`<span class="tag">${esc(t('marked'))}</span>`:''}${S.assets?`<button class="btn sm drawb" data-act="draw" data-id="${esc(id)}">${esc(t('draw'))}</button>`:''}</div>`}).join('')}</div>`}
+function markBtns(k,i){const v=S.R[k][i];return`<span class="marks" id="${k}-${i}"><button class="mbtn y ${v===1?'on':''}" data-act="mark" data-k="${k}" data-i="${i}" data-v="1" aria-label="${esc(t('correctT'))}" aria-pressed="${v===1}">✓</button><button class="mbtn n ${v===0?'on':''}" data-act="mark" data-k="${k}" data-i="${i}" data-v="0" aria-label="${esc(t('wrongT'))}" aria-pressed="${v===0}">✗</button></span>`}
+function paintScore(){const el=$('#rScore');if(!el||!S.R)return;const R=S.R;const part=(a,key)=>{if(!a.length)return'';const c=a.filter(v=>v===1).length,m=a.filter(v=>v!==null).length;return`<span>${esc(t(key,c,a.length))}${m<a.length?' '+esc(t('unmarked',a.length-m)):''}</span>`};
+ el.innerHTML=part(R.mw,'scoreWords')+part(R.mq,'scoreAns')}
+async function saveFb(status){const{tid,sid}=S.p,R=S.R;
+ const fb={status,grade:R.grade.trim(),comment:R.comment.trim(),mw:R.mw,mq:R.mq,ann:R.ann,at:Date.now()};
+ setBusy(true);
+ try{await writeMerge('fb/'+R.uid,{tasks:{[tid]:fb},seen:{[tid]:Date.now()}});
+  const nx=queue().find(q=>!(q.tid===tid&&q.sid===sid)&&!q.msg);
+  toast(status==='redo'?t('sentBack'):t('markedOk')+(nx?' · '+t('nextIs',stuName(nx.sid)):''));
+  S.R=null;if(nx)go('review',{tid:nx.tid,sid:nx.sid});else{S.ttab='check';go('thome')}}
+ catch(e){toast(errText(e),true)}finally{setBusy(false)}}
+
+/* ---------- photo annotator ---------- */
+const A={orig:null,img:null,strokes:[],cur:null,color:'#D7372A',w:1};
+const COLORS=[['#D7372A','red'],['#2E8B3E','green'],['#2463C9','blue']];
+function annBar(){return`<div class="anbar"><b id="annH">${esc(t('annTitle'))}</b><div class="antools">${COLORS.map(([c,n])=>`<button class="sw" style="background:${c}" data-act="acol" data-c="${c}" aria-label="${esc(t(n))}" aria-pressed="${A.color===c}"></button>`).join('')}
+ <button class="btn ghost sm" data-act="aw" data-w="1" aria-pressed="${A.w===1}">${esc(t('thin'))}</button><button class="btn ghost sm" data-act="aw" data-w="2.4" aria-pressed="${A.w===2.4}">${esc(t('thick'))}</button>
+ <button class="btn ghost sm" data-act="aundo">${esc(t('undo'))}</button><button class="btn ghost sm" data-act="aclear">${esc(t('clear'))}</button></div>
+ <div class="antools"><button class="btn ghost sm" data-act="aclose">${esc(t('cancel'))}</button><button class="btn sm" style="background:#E5BF89;color:#2A1F18" data-act="asave" data-busy>${esc(t('saveMarks'))}</button></div></div>`}
+async function openAnn(orig){
+ A.orig=orig;A.strokes=[];A.cur=null;A.img=null;const box=$('#ann');
+ box.innerHTML=annBar()+`<div class="anstage"><canvas id="annC" hidden></canvas><p id="annMsg">${esc(t('loadingImg'))}</p></div>`;box.hidden=false;document.body.style.overflow='hidden';
+ const base=okId(S.R?.ann?.[orig])?S.R.ann[orig]:orig;
+ const img=new Image();const src=await photoSrc(base);if(!src){$('#annMsg').textContent=t('imgFail');return}img.src=src;
+ try{await img.decode()}catch{$('#annMsg').textContent=t('imgFail');return}
+ if($('#ann').hidden||A.orig!==orig)return;
+ const k=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight));const c=$('#annC');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+ A.img=img;$('#annMsg').remove();c.hidden=false;annDraw();
+ c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);A.cur={c:A.color,w:A.w*Math.max(c.width,c.height)/280,p:[annPt(e)]};A.strokes.push(A.cur);annDraw()});
+ c.addEventListener('pointermove',e=>{if(!A.cur)return;for(const ev of e.getCoalescedEvents?.()||[e])A.cur.p.push(annPt(ev));annDraw()});
+ const end=()=>{A.cur=null};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+}
+function annPt(e){const c=$('#annC'),r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+function annDraw(){const c=$('#annC');if(!c||!A.img)return;const g=c.getContext('2d');g.drawImage(A.img,0,0,c.width,c.height);g.lineCap='round';g.lineJoin='round';
+ for(const s of A.strokes){g.strokeStyle=s.c;g.lineWidth=s.w;g.beginPath();g.moveTo(s.p[0][0],s.p[0][1]);if(s.p.length===1)g.lineTo(s.p[0][0]+.1,s.p[0][1]+.1);for(const p of s.p.slice(1))g.lineTo(p[0],p[1]);g.stroke()}}
+function closeAnn(){$('#ann').hidden=true;$('#ann').innerHTML='';A.img=null;document.body.style.overflow=''}
+async function saveAnn(){const c=$('#annC');if(!c||!A.img)return;if(!A.strokes.length){closeAnn();return}
+ const{tid,sid}=S.p;setBusy(true);
+ try{let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>900000&&q>.4){q-=.15;d=c.toDataURL('image/jpeg',q)}const id=await savePhoto(d,sid);
+  S.R.ann[A.orig]=id;await writeMerge('fb/'+S.R.uid,{tasks:{[tid]:{ann:{[A.orig]:id}}}});
+  closeAnn();const s=subOf(sid,tid);const el=$('#rvPhotos');if(el&&s)el.innerHTML=rvPhotos(s);toast(t('marksSaved'))}
+ catch(e){toast(errText(e),true)}finally{setBusy(false)}}
+
+/* ---------- language ---------- */
+function applyLang(){document.documentElement.lang=lang;$('#langSel').value=lang;$('#landing').innerHTML=vLanding();$('#lb img').alt=t('photoBig');$('#lb .x').setAttribute('aria-label',t('close'));paintHead();if(S.view!=='landing')render()}
+$('#langSel').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('hd-lang',lang)}catch{}applyLang()});
+
+/* ---------- tutor: student accounts ---------- */
+async function secAuth(){if(!SEC)SEC=firebase.initializeApp(FB,'sec');const a=SEC.auth();try{await a.setPersistence(firebase.auth.Auth.Persistence.NONE)}catch{}return a}
+function authErr(e,m){const c=e?.code||'';m.textContent=c.includes('email-already')?t('idTaken'):c.includes('weak-password')?t('pwShort'):c.includes('requires-recent')?t('recentLogin'):c.includes('invalid-email')?t('idBad'):errText(e)}
+async function createStudent(name,id,pw,m){
+ if(!name)return false;if(!validLogin(id)){m.textContent=t('idBad');return false}if(id===TUTOR_ID){m.textContent=t('idTaken');return false}if(pw.length<6){m.textContent=t('pwShort');return false}
+ const a=await secAuth();let uid;try{const c=await a.createUserWithEmailAndPassword(EMAIL(id),pw);uid=c.user.uid;await a.signOut()}catch(e){authErr(e,m);return false}
+ const rec={name,login:id,created:Date.now()};await S.db.doc('students/'+uid).set(rec);
+ S.students={...S.students,[uid]:rec};m.textContent='';return uid}
+async function updateStudent(sid,name,m){
+ if(!name||!S.students[sid])return false;
+ await S.db.doc('students/'+sid).update({name});m.textContent='';return true}
+async function deleteStudent(sid){await S.db.doc('students/'+sid).delete();return false}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const d=b.dataset;
+ switch(d.act){
+  case'login':startLogin();break;
+  case'exit':go('landing');break;
+  case'logout':logout();break;
+  case'home':S.logged?goHome():go('landing');break;
+  case'openpdf':e.preventDefault();openPdf(d.id);break;
+  case'pwtoggle':{const i=$('#'+d.for);if(i){const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?t('hidePw'):t('showPw')}break}
+  case'genpw':{const i=$('#'+d.for);if(i){i.type='text';i.value=genPw()}break}
+  case'go':go(d.v,{id:d.id});break;
+  case'filter':S.filter=d.k;render();break;
+  case'ttab':S.ttab=d.k;render();break;
+  case'stab':S.stab=d.k;render();break;
+  case'newsmore':S.newsAll=!S.newsAll;render();break;
+  case'stask':S.D=null;S.dirty=false;go('stask',{id:d.id});break;
+  case'flip':b.classList.toggle('flip');break;
+  case'deck':{const dk=$('#deck');dk?.scrollBy({left:(+d.d)*dk.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});break}
+  case'cmode':S.cardMode=d.k;if(d.k==='quiz'&&(!S.Q||S.Q.done))S.Q=null;b.parentElement.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cardBox').innerHTML=cardBox(task(S.p.id));if(d.k==='quiz')$('#qIn')?.focus();break;
+  case'qagain':S.Q=null;$('#cardBox').innerHTML=cardBox(task(S.p.id));$('#qIn')?.focus();break;
+  case'save':saveSub(false);break;
+  case'send':saveSub(true);break;
+  case'phrm':S.D.photos.splice(+d.i,1);S.dirty=true;$('#myPhotos').innerHTML=photosHtml();toast(t('photoRemoved'));break;
+  case'zoom':{const lb=$('#lb'),im=lb.querySelector('img');im.removeAttribute('src');lb.hidden=false;lb.querySelector('.x').focus();photoSrc(d.src).then(x=>{if(x)im.src=x});break}
+  case'lbclose':$('#lb').hidden=true;break;
+  case'new':S.E=null;go('tedit',{});break;
+  case'newfor':S.E=null;go('tedit',{sid:d.sid});break;
+  case'edit':S.E=null;go('tedit',{id:d.id});break;
+  case'dup':{const x=task(d.id);if(x){S.E=eFromTask(x,true);go('tedit',{})}break}
+  case'ttask':go('ttask',{id:d.id});break;
+  case'tstudent':go('tstudent',{sid:d.sid});break;
+  case'review':S.R=null;go('review',{tid:d.tid,sid:d.sid});break;
+  case'eadd':{const E=S.E,k=d.k;if(k==='words'){E.words.push('');E.tr.push('')}else if(k==='cards')E.cards.push({f:'',b:''});else E.qs.push('');$('#sec-'+k).innerHTML=eRows(k);hydrate($('#sec-'+k));const ins=$('#sec-'+k).querySelectorAll('input,textarea');(k==='qs'?ins[ins.length-1]:ins[ins.length-2])?.focus();break}
+  case'erm':{const E=S.E,k=d.k,i=+d.i;if(k==='words'){E.words.splice(i,1);E.tr.splice(i,1)}else E[k].splice(i,1);$('#sec-'+k).innerHTML=eRows(k);hydrate($('#sec-'+k));break}
+  case'epaste':{const E=S.E,k=d.k,ta=$('#paste-'+k);const lines=ta.value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);if(!lines.length)break;
+   if(k==='words'){while(E.words.length&&!E.words.at(-1).trim()&&!(E.tr.at(-1)||'').trim()){E.words.pop();E.tr.pop()}}else{while(E.cards.length&&!E.cards.at(-1).f.trim()&&!E.cards.at(-1).b.trim())E.cards.pop()}
+   for(const l of lines){const m=l.split(/\s*(?:\t|\s[-–—]\s|=|:)\s*/);const a=m[0],c=m.slice(1).join(' - ');if(k==='words'){E.words.push(a);E.tr.push(c)}else E.cards.push({f:a,b:c})}
+   ta.value='';$('#sec-'+k).innerHTML=eRows(k);toast(t('pastedN',lines.length));break}
+  case'gpt':{const E=S.E,ta=$('#gptIn');if(!ta.value.trim())break;const r=splitGPT(ta.value);
+   while(E.qs.length&&!E.qs.at(-1).trim())E.qs.pop();E.qs.push(...r.probs);
+   if(r.key){E.ans=[E.ans.trim(),r.key].filter(Boolean).join('\n\n');const a=$('#e-ans');if(a){a.value=E.ans;preview('pv-ans',E.ans)}}
+   if(r.preamble&&!E.note.trim()){E.note=r.preamble;const n=$('#e-note');if(n){n.value=E.note;preview('pv-note',E.note)}}
+   if(E.subject!=='english')E.photo=true;ta.value='';b.closest('details').open=false;paintQs();toast(t('gptDone',r.probs.length)+(r.key?t('gptKey'):''));break}
+  case'attrm':S.E.att.splice(+d.i,1);$('#attList').innerHTML=attEdit();break;
+  case'esave':saveTask();break;
+  case'edel':if(!confirm2(b,'del',t('delAgain')))break;setBusy(true);try{await S.db.doc('tasks/'+S.E.id).delete();await S.db.doc('keys/'+S.E.id).delete();S.tasks=S.tasks.filter(z=>z.id!==S.E.id);toast(t('taskDeleted'));S.E=null;go('thome')}catch(er){toast(errText(er),true)}finally{setBusy(false)}break;
+  case'mark':{const R=S.R,k=d.k,i=+d.i,v=+d.v;R[k][i]=R[k][i]===v?null:v;$('#'+k+'-'+i).outerHTML=markBtns(k,i);paintScore();break}
+  case'fbsave':saveFb(d.s);break;
+  case'draw':openAnn(d.id);break;
+  case'acol':A.color=d.c;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));break;
+  case'aw':A.w=+d.w;document.querySelectorAll('[data-act=aw]').forEach(x=>x.setAttribute('aria-pressed',x===b));break;
+  case'aundo':A.strokes.pop();annDraw();break;
+  case'aclear':A.strokes=[];annDraw();break;
+  case'aclose':closeAnn();break;
+  case'asave':saveAnn();break;
+  case'thdel':if(!confirm2(b,'th'+d.id,t('delQ')))break;try{await S.db.doc('chat/'+S.thUid+'/msgs/'+d.id).delete()}catch(er){toast(errText(er),true)}break;
+  case'newsdel':if(!confirm2(b,'n'+d.id,t('delQ')))break;try{await S.db.doc('news/'+d.id).delete()}catch(er){toast(errText(er),true)}break;
+  case'rmstu':{if(!confirm2(b,'rm',t('delAgain')))break;setBusy(true);try{const full=await deleteStudent(d.sid);toast(full?t('stuDeleted'):t('stuDelPartial'),!full);S.ttab='students';go('thome')}catch(er){toast(errText(er),true)}finally{setBusy(false)}break}
+ }
+});
+document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
+ if(S.view==='stask'&&d.f&&S.D){const i=+d.i;if(d.f==='note')S.D.note=el.value;else if(d.f==='known'){S.D.known[i]=el.checked;const kc=$('#knownCount');if(kc)kc.textContent=t('knownCount',S.D.known.filter(Boolean).length,S.D.known.length)}else S.D[d.f][i]=el.value;S.dirty=true}
+ if(S.view==='tedit'&&d.e&&S.E){const E=S.E,i=+d.i;
+  switch(d.e){case'title':E.title=el.value;break;case'due':E.due=el.value;break;case'dueTime':E.dueTime=el.value;break;case'photo':E.photo=el.checked;break;
+   case'note':E.note=el.value;preview('pv-note',el.value);break;case'ans':E.ans=el.value;preview('pv-ans',el.value);break;
+   case'lock':if(el.checked)E.lock=el.value==='1';break;
+   case'toAll':E.toAll=el.checked;$('#whoBox').innerHTML=whoBox();break;
+   case'stu':E.stus=E.stus.filter(g=>g!==el.value);if(el.checked)E.stus.push(el.value);break;
+   case'w':E.words[i]=el.value;break;case'tr':E.tr[i]=el.value;break;case'cf':E.cards[i].f=el.value;break;case'cb':E.cards[i].b=el.value;break;
+   case'q':E.qs[i]=el.value;preview('pv-q'+i,el.value);break;
+   case'subject':if(el.checked&&E.subject!==el.value){E.subject=el.value;if(!E.id)E.photo=el.value!=='english';if(el.value!=='english'&&!E.qs.length)E.qs.push('');$('#eSecs').innerHTML=eSecs();hydrate($('#eSecs'))}break}}
+ if(S.view==='review'&&d.r&&S.R)S.R[d.r]=el.value;
+});
+document.addEventListener('change',async e=>{const el=e.target;
+ if(el.type==='checkbox'||el.type==='radio'){if(el.dataset.f||el.dataset.e)el.dispatchEvent(new Event('input',{bubbles:true}));return}
+ if(el.id==='phIn'&&el.files?.length){const files=[...el.files];el.value='';const m=$('#upMsg');
+  try{const got=await uploadFiles(files,false,(i,n)=>{if(m)m.textContent=t('uploading',i,n)});S.D.photos.push(...got.map(g=>g.id));$('#myPhotos').innerHTML=photosHtml();if(m)m.textContent=t('photoTypes');S.dirty=true;await saveSub(false,true);toast(t('photosAdded'))}
+  catch(er){if(m)m.textContent=t('photoTypes');toast(errText(er),true)}}
+ if(el.id==='attIn'&&el.files?.length){const files=[...el.files];el.value='';const m=$('#attMsg');
+  try{const got=await uploadFiles(files,true,(i,n)=>{if(m)m.textContent=t('uploading',i,n)},S.uid);S.E.att.push(...got);$('#attList').innerHTML=attEdit();if(m)m.textContent=''}
+  catch(er){if(m)m.textContent='';toast(errText(er),true)}}
+});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ if(f.id==='loginForm')doLogin();
+ if(f.id==='nameForm'){const name=$('#tName').value.trim();if(!name)return;try{await S.db.doc('settings/tutor').set({name:name.slice(0,60)});toast(t('saved'))}catch(er){toast(errText(er),true)}}
+ if(f.id==='tAccForm'){const m=$('#taMsg'),name=$('#taName').value.trim(),pw=$('#taPw').value;if(pw&&pw.length<6){m.textContent=t('pwShort');return}
+  setBusy(true);try{if(pw)await AUTH.currentUser.updatePassword(pw);if(name)await S.db.doc('settings/tutor').set({name:name.slice(0,60)});m.textContent='';$('#taPw').value='';toast(t('saved'))}catch(er){authErr(er,m)}finally{setBusy(false)}}
+ if(f.id==='stuForm'){const m=$('#nsMsg');setBusy(true);try{const sid=await createStudent($('#nsName').value.trim(),normLogin($('#nsId').value),$('#nsPw').value.trim(),m);if(sid){toast(t('stuCreated'));go('tstudent',{sid})}}catch(er){m.textContent=errText(er)}finally{setBusy(false)}}
+ if(f.id==='stuEdit'){const m=$('#esMsg');setBusy(true);try{const ok=await updateStudent(f.dataset.sid,$('#esName').value.trim(),m);if(ok)toast(t('saved'))}catch(er){m.textContent=errText(er)}finally{setBusy(false)}}
+ if(f.id==='newsForm'){const ta=$('#nText'),text=ta.value.trim();if(!text)return;const to=$('#nTo').value;
+  try{await S.db.collection('news').add({text:text.slice(0,2000),at:Date.now(),toAll:!to,stus:to?[to]:[]});ta.value='';toast(t('newsPosted'))}catch(er){toast(errText(er),true)}}
+ if(f.id==='quizForm')quizStep();
+ if(f.id==='thForm'){const ta=$('#thText'),text=ta.value.trim();if(!text||!S.thUid)return;const btn=f.querySelector('button');btn.disabled=true;const tid=S.thTid,at=Date.now();
+  try{await S.db.collection('chat/'+S.thUid+'/msgs').add({tid,by:isT()?'t':'s',text:text.slice(0,2000),at});ta.value='';
+   if(isT())await writeMerge('fb/'+S.thUid,{tmsg:{[tid]:at},seen:{[tid]:at}});else await writeMerge('subs/'+S.uid,{msgs:{[tid]:at}})}
+  catch(er){toast(errText(er),true)}finally{btn.disabled=false}}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#ann').hidden){closeAnn();return}if(!$('#lb').hidden){$('#lb').hidden=true;return}}
+ if(document.activeElement?.id==='deck'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const dk=$('#deck');dk.scrollBy({left:(e.key==='ArrowRight'?1:-1)*dk.clientWidth,behavior:'smooth'})}
+});
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true});
+document.addEventListener('error',e=>{if(e.target?.tagName==='IMG'){const p=e.target.closest('.ph');if(p){p.dataset.na=t('picNA');p.classList.add('broken')}}},true);
+
+applyLang();
+}
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
+</body>
+</html>
